@@ -1,0 +1,8 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+// Dashboard Kru Lapangan (Field Crew Portal)
+Route::get('/crew-dashboard', function () {
+    return view('KruDashboard.crew-dashboard');
+})->name('crew.dashboard');
