@@ -6,3 +6,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/crew-dashboard', function () {
     return view('KruDashboard.crew-dashboard');
 })->name('crew.dashboard');
+
+// Profil & Riwayat Kru
+Route::get('/profil-riwayat', function () {
+    return view('KruDashboard.profil-riwayat');
+})->name('crew.profil-riwayat');

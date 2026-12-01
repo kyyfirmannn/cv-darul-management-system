@@ -84,8 +84,7 @@
 
                 <!-- Navigation Menu -->
                 <nav class="space-y-1 text-sm font-medium">
-                    <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 text-blue-700 bg-blue-100/70 rounded-full font-semibold">
-                        <i data-lucide="home" class="w-4 h-4 fill-blue-700 text-blue-700"></i>
+                    <a href="{{ route('crew.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-blue-700 bg-blue-100/70 rounded-full font-semibold">                        <i data-lucide="home" class="w-4 h-4 fill-blue-700 text-blue-700"></i>
                         <span>Beranda Kru</span>
                     </a>
 
@@ -104,7 +103,7 @@
                         <span>Peta & Rute Live</span>
                     </a>
 
-                    <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-full transition">
+                    <a href="{{ route('crew.profil-riwayat') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-full transition">
                         <i data-lucide="contact" class="w-4 h-4 text-slate-500"></i>
                         <span>Profil & Riwayat</span>
                     </a>
