@@ -88,7 +88,7 @@
                         <span>Beranda Kru</span>
                     </a>
 
-                    <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-full transition">
+                    <a href="{{ route('crew.schedule') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-full transition">
                         <i data-lucide="clipboard-check" class="w-4 h-4 text-slate-500"></i>
                         <span>Jadwal & QC Tugas</span>
                     </a>
