@@ -100,10 +100,10 @@
         <!-- SIDEBAR -->
         <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-4 shrink-0 transition-all">
             <div>
-                <button type="button" onclick="alert('Membuka formulir Lapor Kerusakan...')" class="flex items-center gap-3 w-3/4 px-4 py-3 mb-5 text-sm font-semibold text-slate-700 bg-sky-100/90 hover:bg-sky-200/80 rounded-2xl shadow-sm transition">
+                <a href="{{ $r('crew.lapor-kerusakan') }}" class="flex items-center gap-3 w-3/4 px-4 py-3 mb-5 text-sm font-semibold text-slate-700 bg-sky-100/90 hover:bg-sky-200/80 rounded-2xl shadow-sm transition">
                     <i data-lucide="alert-triangle" class="w-4 h-4 text-slate-700"></i>
                     <span>Lapor Kerusakan</span>
-                </button>
+                </a>
 
                 <nav class="space-y-1 text-sm font-medium">
                     <a href="{{ $r('crew.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 {{ request()->routeIs('crew.dashboard') ? 'text-blue-700 bg-blue-100/70 font-semibold' : 'text-slate-600 hover:bg-slate-50' }} rounded-full transition">
@@ -116,8 +116,8 @@
                         <span>Jadwal & QC Tugas</span>
                     </a>
 
-                    <a href="{{ $r('crew.lapor-kerusakan') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-full transition">
-                        <i data-lucide="alert-triangle" class="w-4 h-4 text-slate-500"></i>
+                    <a href="{{ $r('crew.lapor-kerusakan') }}" class="flex items-center gap-3 px-3.5 py-2.5 {{ request()->routeIs('crew.lapor-kerusakan*') ? 'text-blue-700 bg-blue-100/70 font-semibold' : 'text-slate-600 hover:bg-slate-50' }} rounded-full transition">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 {{ request()->routeIs('crew.lapor-kerusakan*') ? 'text-blue-700' : 'text-slate-500' }}"></i>
                         <span>Lapor Kerusakan</span>
                     </a>
 

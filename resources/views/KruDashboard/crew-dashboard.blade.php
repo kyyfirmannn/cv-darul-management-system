@@ -77,14 +77,15 @@
         <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-4 shrink-0 transition-all">
             <div>
                 <!-- CTA Button: Lapor Kerusakan -->
-                <button onclick="alert('Membuka formulir Lapor Kerusakan...')" class="flex items-center gap-3 w-3/4 px-4 py-3 mb-5 text-sm font-semibold text-slate-700 bg-sky-100/90 hover:bg-sky-200/80 rounded-2xl shadow-sm transition">
+                <a href="{{ route('crew.lapor-kerusakan') }}" class="flex items-center gap-3 w-3/4 px-4 py-3 mb-5 text-sm font-semibold text-slate-700 bg-sky-100/90 hover:bg-sky-200/80 rounded-2xl shadow-sm transition">
                     <i data-lucide="alert-triangle" class="w-4 h-4 text-slate-700"></i>
                     <span>Lapor Kerusakan</span>
-                </button>
+                </a>
 
                 <!-- Navigation Menu -->
                 <nav class="space-y-1 text-sm font-medium">
-                    <a href="{{ route('crew.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-blue-700 bg-blue-100/70 rounded-full font-semibold">                        <i data-lucide="home" class="w-4 h-4 fill-blue-700 text-blue-700"></i>
+                    <a href="{{ route('crew.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-blue-700 bg-blue-100/70 rounded-full font-semibold">
+                        <i data-lucide="home" class="w-4 h-4 fill-blue-700 text-blue-700"></i>
                         <span>Beranda Kru</span>
                     </a>
 
@@ -93,7 +94,7 @@
                         <span>Jadwal & QC Tugas</span>
                     </a>
 
-                    <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-full transition">
+                    <a href="{{ route('crew.lapor-kerusakan') }}" class="flex items-center gap-3 px-3.5 py-2.5 text-slate-600 hover:bg-slate-50 rounded-full transition">
                         <i data-lucide="alert-triangle" class="w-4 h-4 text-slate-500"></i>
                         <span>Lapor Kerusakan</span>
                     </a>
@@ -160,15 +161,15 @@
 
                 <!-- Action Buttons inside Hero Card -->
                 <div class="flex flex-wrap items-center gap-3 mt-6">
-                    <button onclick="alert('Membuka checklist Verifikasi Keberangkatan & LIFO...')" class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-blue-900 bg-white hover:bg-blue-50 rounded-full shadow-xs transition">
+                    <a href="{{ route('crew.schedule') }}" class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-blue-900 bg-white hover:bg-blue-50 rounded-full shadow-xs transition">
                         <i data-lucide="clipboard-check" class="w-4 h-4 text-blue-700"></i>
                         <span>Verifikasi Keberangkatan & LIFO</span>
-                    </button>
+                    </a>
 
-                    <button onclick="alert('Membuka form Lapor Kerusakan / Cacat lapangan...')" class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-red-700 hover:bg-red-800 rounded-full shadow-xs transition">
+                    <a href="{{ route('crew.lapor-kerusakan') }}" class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-red-700 hover:bg-red-800 rounded-full shadow-xs transition">
                         <i data-lucide="alert-triangle" class="w-4 h-4"></i>
                         <span>Lapor Kerusakan / Cacat</span>
-                    </button>
+                    </a>
 
                     <button onclick="alert('Menampilkan pelacakan Rute Live GPS Armada B 1234 CD...')" class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/20 rounded-full transition">
                         <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
