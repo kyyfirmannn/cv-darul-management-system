@@ -69,6 +69,7 @@ body {
     border-radius: 9999px;
     font-weight: 600;
     font-size: 0.875rem;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -559,4 +560,53 @@ body {
 
 .kru-schedule-hidden {
     display: none !important;
+}
+
+/* Detail Tugas, Loading List & GPS Log */
+.kru-loading-row {
+    min-height: 56px;
+    border: 1px solid var(--kru-outline);
+    background-color: var(--kru-surface);
+    border-radius: 14px;
+    padding: 0.75rem 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.kru-loading-row:hover {
+    background-color: #FFFFFF;
+    border-color: var(--kru-outline-strong);
+}
+
+.kru-loading-row.is-checked {
+    background-color: rgba(230, 244, 234, 0.55);
+    border-color: rgba(19, 115, 51, 0.4);
+}
+
+.kru-gps-log-item {
+    border-left: 3px solid var(--kru-blue);
+    background-color: var(--kru-surface);
+    border-radius: 0 12px 12px 0;
+    padding: 0.625rem 0.875rem;
+}
+
+.kru-photo-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--kru-outline);
+    flex-shrink: 0;
+}
+
+.kru-photo-thumb-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background-color: var(--kru-blue-container);
+    color: var(--kru-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }

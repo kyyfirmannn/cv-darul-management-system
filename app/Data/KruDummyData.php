@@ -52,7 +52,7 @@ class KruDummyData
                 'short_label' => 'Jadwal',
                 'icon' => 'event_note',
                 'route' => 'kru.jadwal',
-                'active_patterns' => ['kru.jadwal*'],
+                'active_patterns' => ['kru.jadwal*', 'kru.tugas*'],
             ],
             [
                 'id' => 'lapor',
@@ -237,6 +237,7 @@ class KruDummyData
     {
         return [
             [
+                'id_jadwal' => 'JDW-045',
                 'id_penugasan' => 'PNG-045',
                 'id_pesanan' => 'ORD-045',
                 'judul_acara' => 'Cek Lokasi & Persiapan Tenda — Gathering Korporat ABC',
@@ -246,7 +247,7 @@ class KruDummyData
                 'status' => 'Dijadwalkan',
                 'memiliki_armada' => false,
                 'info_armada' => 'Tanpa Armada (Kendaraan Mandiri)',
-                'jumlah_item' => 0,
+                'jumlah_item' => 1,
                 'catatan' => 'Koordinasi titik rigging & loading dock H-1 sebelum pengiriman truk besok.',
             ],
         ];
@@ -261,6 +262,7 @@ class KruDummyData
     {
         return [
             [
+                'id_jadwal' => 'JDW-038',
                 'id_penugasan' => 'PNG-038',
                 'id_pesanan' => 'ORD-038',
                 'judul_acara' => 'Instalasi Tenda VIP — Klub Golf Sentul',
@@ -274,6 +276,7 @@ class KruDummyData
                 'catatan' => 'QC kembali ke gudang dinyatakan lengkap tanpa kerusakan.',
             ],
             [
+                'id_jadwal' => null,
                 'id_penugasan' => 'PNG-034',
                 'id_pesanan' => 'ORD-034',
                 'judul_acara' => 'Bongkar Panggung CSR — Plaza Indonesia',
@@ -420,7 +423,18 @@ class KruDummyData
                     'kapasitas' => '4 Ton',
                     'driver' => 'Rizky Maulana',
                     'posisi_terakhir' => 'Gudang 1 Padalarang (Siap Muat)',
+                    'latitude' => -6.8427,
+                    'longitude' => 107.4754,
+                    'riwayat_lokasi' => [
+                        [
+                            'waktu' => '06:30 WIB',
+                            'latitude' => '-6.84270',
+                            'longitude' => '107.47540',
+                            'lokasi' => 'Gudang 1 Padalarang (Standby Loading)',
+                        ],
+                    ],
                 ],
+                'dokumentasi_awal' => [],
                 'catatan_manajer' => 'Akses melalui Loading Dock B pukul 07.00 WIB. Pastikan semua cover kursi bersih.',
                 'qc_checklist' => [
                     'lifo' => true,
@@ -473,6 +487,7 @@ class KruDummyData
                 'status' => 'Dalam_Pengiriman',
                 'memiliki_armada' => false,
                 'armada' => null,
+                'dokumentasi_awal' => [],
                 'catatan_manajer' => 'Penugasan tanpa armada perusahaan (id_armada null). Koordinasi titik rigging sebelum truk utama masuk.',
                 'qc_checklist' => [
                     'lifo' => true,
@@ -515,6 +530,30 @@ class KruDummyData
                     'kapasitas' => '12 Ton',
                     'driver' => 'Dedi Kurniawan',
                     'posisi_terakhir' => 'Gedung Sate Convention, Bandung',
+                    'latitude' => -6.9025,
+                    'longitude' => 107.6188,
+                    'riwayat_lokasi' => [
+                        [
+                            'waktu' => '08:45 WIB',
+                            'latitude' => '-6.90250',
+                            'longitude' => '107.61880',
+                            'lokasi' => 'Tiba di Gedung Sate Convention, Bandung',
+                        ],
+                        [
+                            'waktu' => '07:35 WIB',
+                            'latitude' => '-6.88520',
+                            'longitude' => '107.55210',
+                            'lokasi' => 'Tol Pasteur KM 4',
+                        ],
+                    ],
+                ],
+                'dokumentasi_awal' => [
+                    [
+                        'tahap' => 'Dipasang',
+                        'nama' => 'Foto_Instalasi_Gedung_Sate_01.jpg',
+                        'waktu' => '10:15 WIB',
+                        'src' => null,
+                    ],
                 ],
                 'catatan_manajer' => 'Perlengkapan VIP sudah terpasang. Siapkan jadwal pembongkaran setelah acara usai.',
                 'qc_checklist' => [
@@ -566,6 +605,24 @@ class KruDummyData
                     'kapasitas' => '4 Ton',
                     'driver' => 'Rizky Maulana',
                     'posisi_terakhir' => 'Parkir Loading Dock Grand Ballroom',
+                    'latitude' => -6.1951,
+                    'longitude' => 106.8230,
+                    'riwayat_lokasi' => [
+                        [
+                            'waktu' => '20:50 WIB',
+                            'latitude' => '-6.19510',
+                            'longitude' => '106.82300',
+                            'lokasi' => 'Parkir Loading Dock Grand Ballroom, Jakarta Pusat',
+                        ],
+                    ],
+                ],
+                'dokumentasi_awal' => [
+                    [
+                        'tahap' => 'Dipasang',
+                        'nama' => 'Foto_Panggung_Rigging_Installed.jpg',
+                        'waktu' => '09:40 WIB',
+                        'src' => null,
+                    ],
                 ],
                 'catatan_manajer' => 'Hitung ulang jumlah kain dekorasi & tenda sebelum dinaikkan kembali ke armada.',
                 'qc_checklist' => [
@@ -611,6 +668,7 @@ class KruDummyData
                 'status' => 'Dijadwalkan',
                 'memiliki_armada' => false,
                 'armada' => null,
+                'dokumentasi_awal' => [],
                 'catatan_manajer' => 'Lokasi dekat hub Padalarang; tanpa armada truk (barang dibawa tim pickup vendor lokal).',
                 'qc_checklist' => [
                     'lifo' => false,
@@ -661,6 +719,30 @@ class KruDummyData
                     'kapasitas' => '8 Ton',
                     'driver' => 'Budiman',
                     'posisi_terakhir' => 'Gudang 1 - Besi Padalarang',
+                    'latitude' => -6.8427,
+                    'longitude' => 107.4754,
+                    'riwayat_lokasi' => [
+                        [
+                            'waktu' => '11:40 WIB',
+                            'latitude' => '-6.84270',
+                            'longitude' => '107.47540',
+                            'lokasi' => 'Tiba kembali di Gudang 1 - Besi Padalarang',
+                        ],
+                    ],
+                ],
+                'dokumentasi_awal' => [
+                    [
+                        'tahap' => 'Dipasang',
+                        'nama' => 'Foto_Tenda_Sentul_Terpasang.jpg',
+                        'waktu' => '12 Des, 09:20 WIB',
+                        'src' => null,
+                    ],
+                    [
+                        'tahap' => 'Kembali',
+                        'nama' => 'Foto_Pembongkaran_Sentul_Selesai.jpg',
+                        'waktu' => '18 Des, 10:50 WIB',
+                        'src' => null,
+                    ],
                 ],
                 'catatan_manajer' => 'Barang sudah tiba di gudang, menunggu QC akhir Admin Gudang.',
                 'qc_checklist' => [
@@ -680,5 +762,38 @@ class KruDummyData
                 ],
             ],
         ];
+    }
+
+    /**
+     * ID tugas default untuk halaman Detail Tugas ketika diakses tanpa parameter.
+     */
+    public static function defaultTaskDetailId(): string
+    {
+        return 'JDW-042';
+    }
+
+    /**
+     * Cari satu tugas berdasarkan id_jadwal, id_penugasan, atau id_pesanan.
+     *
+     * @return array<string, mixed>
+     */
+    public static function findScheduleById(?string $id): array
+    {
+        $schedules = static::schedules();
+
+        if (!empty($id)) {
+            $normalized = strtoupper(trim($id));
+            foreach ($schedules as $schedule) {
+                if (
+                    strtoupper($schedule['id_jadwal']) === $normalized
+                    || strtoupper($schedule['id_penugasan']) === $normalized
+                    || strtoupper($schedule['id_pesanan']) === $normalized
+                ) {
+                    return $schedule;
+                }
+            }
+        }
+
+        return $schedules[0];
     }
 }

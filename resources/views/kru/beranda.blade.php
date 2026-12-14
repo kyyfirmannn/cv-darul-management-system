@@ -163,6 +163,14 @@
             </div>
 
             <div class="col-12 col-sm-auto">
+                <a href="{{ route('kru.tugas.detail', ['id' => $mainTask['id_jadwal']]) }}"
+                   class="kru-btn kru-btn-ghost-light w-100">
+                    <span class="material-symbols-rounded" style="font-size: 20px;">assignment</span>
+                    <span>Detail Tugas &amp; Loading List</span>
+                </a>
+            </div>
+
+            <div class="col-12 col-sm-auto">
                 <button type="button"
                         class="kru-btn kru-btn-danger w-100"
                         onclick="openDamagePreview()">
@@ -173,48 +181,16 @@
         </div>
     </section>
 
-    {{-- Stepper 5 Tahap Status Pekerjaan Lapangan (PRD Flow) --}}
-    <section class="kru-card p-3 p-sm-4">
-        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
-            <div>
-                <h2 class="font-display fw-semibold fs-6 text-dark mb-0">
-                    Alur Status Tugas Lapangan (#{{ $mainTask['id_pesanan'] }})
-                </h2>
-                <p class="text-secondary mb-0" style="font-size: 12px;">
-                    Klik tahap mana saja untuk menguji tampilan & instruksi status tersebut.
-                </p>
-            </div>
-            <span class="small fw-semibold" style="color: #0B57D0;">
-                Tahap <span id="stageProgressCounter">1</span> dari 5
-            </span>
-        </div>
-
-        <div class="row g-2 row-cols-1 row-cols-md-2 row-cols-xl-5">
-            @foreach ($statusFlow as $kode => $step)
-                <div class="col">
-                    <button type="button"
-                            id="stageCard-{{ $kode }}"
-                            class="kru-step-card {{ $mainTask['status'] === $kode ? 'is-active' : '' }}"
-                            onclick="setTaskStatus('{{ $kode }}')">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span class="fw-bold" style="font-size: 11px; color: #0B57D0;">
-                                Tahap {{ $step['urutan'] }}
-                            </span>
-                            <span class="material-symbols-rounded stage-card-icon" style="font-size: 20px; color: #0B57D0;">
-                                {{ $mainTask['status'] === $kode ? 'check_circle' : 'radio_button_unchecked' }}
-                            </span>
-                        </div>
-                        <div class="font-display fw-semibold text-dark" style="font-size: 14px;">
-                            {{ $step['label'] }}
-                        </div>
-                        <div class="text-secondary stage-card-sub" style="font-size: 12px;">
-                            {{ $step['label_pendek'] }}
-                        </div>
-                    </button>
-                </div>
-            @endforeach
-        </div>
-    </section>
+    {{-- Stepper 5 Tahap Status Pekerjaan Lapangan (Komponen Reusable) --}}
+    <x-kru.status-stepper
+        :statusFlow="$statusFlow"
+        :currentStatus="$mainTask['status']"
+        onSelectFn="setTaskStatus"
+        idPrefix="stageCard"
+        counterId="stageProgressCounter"
+        title="Alur Status Tugas Lapangan (#{{ $mainTask['id_pesanan'] }})"
+        subtitle="Klik tahap mana saja untuk menguji tampilan & instruksi status tersebut."
+    />
 
     {{-- Ringkasan Loading List Barang Tugas Ini & Dokumentasi Foto --}}
     <div class="row g-3">
@@ -265,6 +241,14 @@
                         <div class="small text-dark mt-1">{{ $mainTask['catatan_manajer'] }}</div>
                     </div>
                 @endif
+
+                <div class="mt-3">
+                    <a href="{{ route('kru.tugas.detail', ['id' => $mainTask['id_jadwal']]) }}"
+                       class="kru-btn kru-btn-outline w-100">
+                        <span class="material-symbols-rounded" style="font-size: 18px;">open_in_new</span>
+                        <span>Buka Halaman Detail Tugas &amp; Aksi Lapangan</span>
+                    </a>
+                </div>
             </section>
         </div>
 

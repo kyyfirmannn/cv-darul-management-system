@@ -50,4 +50,14 @@
             {{ $task['catatan'] }}
         </p>
     @endif
+
+    @if (!empty($task['id_jadwal']) && \Illuminate\Support\Facades\Route::has('kru.tugas.detail'))
+        <div class="mt-3 pt-2 border-top">
+            <a href="{{ route('kru.tugas.detail', ['id' => $task['id_jadwal']]) }}"
+               class="kru-btn kru-btn-outline w-100">
+                <span class="material-symbols-rounded" style="font-size: 18px;">assignment</span>
+                <span>Detail Tugas &amp; Aksi</span>
+            </a>
+        </div>
+    @endif
 </article>

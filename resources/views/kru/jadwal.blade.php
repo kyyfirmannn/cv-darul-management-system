@@ -300,6 +300,14 @@
                         </div>
 
                         <div class="col-12 col-sm-auto">
+                            <a href="{{ route('kru.tugas.detail', ['id' => $sch['id_jadwal']]) }}"
+                               class="kru-btn kru-btn-outline w-100">
+                                <span class="material-symbols-rounded" style="font-size: 20px;">assignment</span>
+                                <span>Detail Tugas &amp; Aksi</span>
+                            </a>
+                        </div>
+
+                        <div class="col-12 col-sm-auto">
                             <button type="button"
                                     class="kru-btn kru-btn-outline w-100"
                                     onclick="openScheduleQcModal('{{ $sch['id_jadwal'] }}')">

@@ -8,4 +8,5 @@ Route::prefix('kru')->name('kru.')->group(function () {
     Route::get('/', [FieldWorkerController::class, 'beranda'])->name('beranda');
     Route::get('/beranda', [FieldWorkerController::class, 'beranda'])->name('home');
     Route::get('/jadwal', [FieldWorkerController::class, 'jadwal'])->name('jadwal');
+    Route::get('/tugas/{id?}', [FieldWorkerController::class, 'detailTugas'])->name('tugas.detail');
 });

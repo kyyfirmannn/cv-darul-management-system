@@ -40,4 +40,22 @@ class FieldWorkerController extends Controller
             'schedules' => KruDummyData::schedules(),
         ]);
     }
+
+    /**
+     * Tampilkan halaman Detail Tugas, Loading List & Aksi Lapangan.
+     */
+    public function detailTugas(?string $id = null): View
+    {
+        $taskId = $id ?: KruDummyData::defaultTaskDetailId();
+
+        return view('kru.detail-tugas', [
+            'crew' => KruDummyData::crewProfile(),
+            'navItems' => KruDummyData::navItems(),
+            'notifications' => KruDummyData::notifications(),
+            'progress' => KruDummyData::progressSummary(),
+            'statusFlow' => KruDummyData::statusFlow(),
+            'schedules' => KruDummyData::schedules(),
+            'task' => KruDummyData::findScheduleById($taskId),
+        ]);
+    }
 }
