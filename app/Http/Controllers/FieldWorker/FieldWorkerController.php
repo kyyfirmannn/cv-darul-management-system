@@ -24,4 +24,20 @@ class FieldWorkerController extends Controller
             'completedTasks' => KruDummyData::completedTasksThisWeek(),
         ]);
     }
+
+    /**
+     * Tampilkan halaman Daftar Jadwal & Penugasan untuk Kru Lapangan.
+     */
+    public function jadwal(): View
+    {
+        return view('kru.jadwal', [
+            'crew' => KruDummyData::crewProfile(),
+            'navItems' => KruDummyData::navItems(),
+            'notifications' => KruDummyData::notifications(),
+            'progress' => KruDummyData::progressSummary(),
+            'statusFlow' => KruDummyData::statusFlow(),
+            'scheduleDays' => KruDummyData::scheduleDays(),
+            'schedules' => KruDummyData::schedules(),
+        ]);
+    }
 }
