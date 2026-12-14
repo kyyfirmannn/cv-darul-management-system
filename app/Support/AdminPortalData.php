@@ -291,6 +291,22 @@ class AdminPortalData
                 ],
             ],
             [
+                'id' => 'ORD-048',
+                'wo' => 'Mahkota Royal Wedding',
+                'acara' => 'Akad & Resepsi Villa Lembang',
+                'tgl_pesan' => '2026-06-18',
+                'tgl_acara' => '2026-07-06',
+                'lokasi' => 'Villa Istana Bunga, Lembang',
+                'status' => 'Lunas',
+                'stok_valid' => true,
+                'field_manager' => 'Darul',
+                'catatan' => 'Pembayaran terverifikasi, siap dibuatkan jadwal loading & kru.',
+                'items' => [
+                    ['id_barang' => 'TS-001', 'nama' => 'Tenda Sarnafil 5×5m', 'qty' => 3, 'harga' => 2000000],
+                    ['id_barang' => 'KN-701', 'nama' => 'Kain Dekorasi Plafon & Tirai VIP', 'qty' => 40, 'harga' => 45000],
+                ],
+            ],
+            [
                 'id' => 'ORD-011',
                 'wo' => 'Mahkota Royal Wedding',
                 'acara' => 'Pernikahan Azahra & Dimas',
@@ -312,10 +328,40 @@ class AdminPortalData
     public static function invoices(): array
     {
         return [
-            ['id' => 'INV-0422', 'order_id' => 'ORD-042', 'wo' => 'Citra Wedding Organizer', 'client_id' => 'CW-8892', 'tanggal' => '2026-06-12', 'jatuh_tempo' => '2026-06-20', 'diskon' => 250000, 'total' => 9000000, 'status_bayar' => 'Lunas', 'metode' => 'Bank Transfer BCA'],
-            ['id' => 'INV-0423', 'order_id' => 'ORD-015', 'wo' => 'Citra Wedding Organizer', 'client_id' => 'CW-8892', 'tanggal' => '2026-06-16', 'jatuh_tempo' => '2026-06-28', 'diskon' => 0, 'total' => 8200000, 'status_bayar' => 'Belum Lunas', 'metode' => 'Menunggu Transfer'],
-            ['id' => 'INV-0419', 'order_id' => 'ORD-011', 'wo' => 'Mahkota Royal Wedding', 'client_id' => 'MR-4410', 'tanggal' => '2026-06-06', 'jatuh_tempo' => '2026-06-18', 'diskon' => 500000, 'total' => 9600000, 'status_bayar' => 'Jatuh_Tempo', 'metode' => 'Jatuh Tempo'],
+            ['id' => 'INV-0422', 'order_id' => 'ORD-042', 'wo' => 'Citra Wedding Organizer', 'client_id' => 'CW-8892', 'tanggal' => '2026-06-12', 'jatuh_tempo' => '2026-06-20', 'diskon' => 250000, 'total' => 9000000, 'status_bayar' => 'Lunas', 'metode' => 'Bank Transfer BCA', 'bukti_status' => 'Terverifikasi'],
+            ['id' => 'INV-0423', 'order_id' => 'ORD-015', 'wo' => 'Citra Wedding Organizer', 'client_id' => 'CW-8892', 'tanggal' => '2026-06-16', 'jatuh_tempo' => '2026-06-28', 'diskon' => 0, 'total' => 8200000, 'status_bayar' => 'Belum Lunas', 'metode' => 'Menunggu Verifikasi Transfer', 'bukti_status' => 'Menunggu Verifikasi'],
+            ['id' => 'INV-0419', 'order_id' => 'ORD-011', 'wo' => 'Mahkota Royal Wedding', 'client_id' => 'MR-4410', 'tanggal' => '2026-06-06', 'jatuh_tempo' => '2026-06-18', 'diskon' => 500000, 'total' => 9600000, 'status_bayar' => 'Jatuh_Tempo', 'metode' => 'Jatuh Tempo', 'bukti_status' => 'Belum Unggah'],
         ];
+    }
+
+    public static function logisticsLogs(): array
+    {
+        return [
+            ['id' => 'MUT-01', 'id_barang' => 'TS-001', 'nama_barang' => 'Tenda Sarnafil 5×5m', 'id_pesanan' => 'ORD-042', 'jenis' => 'Barang Keluar (LIFO)', 'jumlah' => 2, 'qc_status' => 'Lolos QC', 'waktu' => 'Hari ini, 06:45', 'oleh' => 'Rizky Firmansyah'],
+            ['id' => 'MUT-02', 'id_barang' => 'KF-442', 'nama_barang' => 'Kursi Futura + Cover Kain', 'id_pesanan' => 'ORD-042', 'jenis' => 'Barang Keluar (LIFO)', 'jumlah' => 150, 'qc_status' => 'Menunggu Persetujuan', 'waktu' => 'Hari ini, 07:10', 'oleh' => 'Rizky Firmansyah'],
+            ['id' => 'MUT-03', 'id_barang' => 'KT-108', 'nama_barang' => 'Kursi Tiffany Gold Acrylic', 'id_pesanan' => 'ORD-011', 'jenis' => 'Barang Masuk (Kembali)', 'jumlah' => 60, 'qc_status' => 'Perlu Cek Kerusakan', 'waktu' => 'Kemarin, 22:15', 'oleh' => 'Ahmad Supriadi'],
+        ];
+    }
+
+    public static function damageReports(): array
+    {
+        return [
+            ['id' => 'DMG-201', 'id_barang' => 'KT-108', 'nama_barang' => 'Kursi Tiffany Gold Acrylic', 'id_pesanan' => 'ORD-011', 'jumlah' => 2, 'jenis' => 'Rusak', 'deskripsi' => 'Retak kaki penyangga saat pembongkaran di Sektor B-4.', 'status' => 'Menunggu Perbaikan', 'jadwal_perbaikan' => '2026-06-27', 'pelapor' => 'Ahmad Supriadi'],
+            ['id' => 'DMG-202', 'id_barang' => 'TS-001', 'nama_barang' => 'Tenda Sarnafil 5×5m', 'id_pesanan' => 'ORD-042', 'jumlah' => 5, 'jenis' => 'Rusak', 'deskripsi' => 'Resleting dinding tenda macet dan perlu jahit ulang.', 'status' => 'Dalam Perbaikan', 'jadwal_perbaikan' => '2026-06-26', 'pelapor' => 'Rizky Firmansyah'],
+        ];
+    }
+
+    public static function stokOpnameHistory(): array
+    {
+        return [
+            ['id' => 'OPN-01', 'id_barang' => 'KT-108', 'nama_barang' => 'Kursi Tiffany Gold Acrylic', 'stok_sistem' => 122, 'stok_fisik' => 120, 'selisih' => -2, 'keterangan' => '2 unit masuk bengkel perbaikan cat rangka', 'petugas' => 'Rizky Firmansyah', 'tanggal' => '2026-06-20'],
+            ['id' => 'OPN-02', 'id_barang' => 'KF-442', 'nama_barang' => 'Kursi Futura + Cover Kain', 'stok_sistem' => 450, 'stok_fisik' => 450, 'selisih' => 0, 'keterangan' => 'Cocok dengan rak Gudang 2', 'petugas' => 'Rizky Firmansyah', 'tanggal' => '2026-06-19'],
+        ];
+    }
+
+    public static function orderTotal(array $order): int
+    {
+        return (int) array_sum(array_map(fn ($item) => $item['qty'] * $item['harga'], $order['items'] ?? []));
     }
 
     public static function schedules(): array
