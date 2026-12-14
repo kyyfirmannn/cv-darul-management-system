@@ -1,0 +1,444 @@
+/* ==========================================================================
+   CV Darul Workspace — Field Worker Portal (Bootstrap 5 + Material 3 Tokens)
+   Responsive Mobile-First (>= 360px, no horizontal scroll, touch target >= 44px)
+   ========================================================================== */
+
+:root {
+    --kru-blue: #0B57D0;
+    --kru-blue-hover: #0842A0;
+    --kru-blue-container: #D3E3FD;
+    --kru-blue-dark: #041E49;
+    --kru-sky-fab: #C2E7FF;
+    --kru-sky-fab-hover: #B3DDFB;
+    --kru-sky-fab-text: #001D35;
+    --kru-surface: #F8FAFD;
+    --kru-surface-container: #EDF2FA;
+    --kru-outline: #E0E3E7;
+    --kru-outline-strong: #C7D0DC;
+    --kru-text: #1F1F1F;
+    --kru-subtext: #444746;
+    --kru-danger: #B3261E;
+    --kru-danger-hover: #8C1D18;
+    --kru-danger-bg: #FCE8E6;
+    --kru-success: #137333;
+    --kru-success-bg: #E6F4EA;
+    --kru-warning: #8A4B00;
+    --kru-warning-bg: #FEF7E0;
+    --kru-teal: #006A6A;
+    --kru-teal-bg: #E0F2F1;
+    --kru-radius-card: 16px;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--kru-surface);
+    color: var(--kru-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+.material-symbols-rounded {
+    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    user-select: none;
+    line-height: 1;
+}
+
+.material-symbols-rounded.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Touch targets >= 44 x 44 px (Ketentuan PRD & Mobile-First) */
+.kru-touch-target {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kru-btn {
+    min-height: 44px;
+    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kru-btn-primary {
+    background-color: var(--kru-blue);
+    border: 1px solid var(--kru-blue);
+    color: #FFFFFF;
+}
+
+.kru-btn-primary:hover,
+.kru-btn-primary:focus-visible {
+    background-color: var(--kru-blue-hover);
+    border-color: var(--kru-blue-hover);
+    color: #FFFFFF;
+}
+
+.kru-btn-danger {
+    background-color: var(--kru-danger);
+    border: 1px solid var(--kru-danger);
+    color: #FFFFFF;
+}
+
+.kru-btn-danger:hover,
+.kru-btn-danger:focus-visible {
+    background-color: var(--kru-danger-hover);
+    border-color: var(--kru-danger-hover);
+    color: #FFFFFF;
+}
+
+.kru-btn-light {
+    background-color: #FFFFFF;
+    border: 1px solid #FFFFFF;
+    color: var(--kru-blue-dark);
+}
+
+.kru-btn-light:hover,
+.kru-btn-light:focus-visible {
+    background-color: var(--kru-blue-container);
+    border-color: var(--kru-blue-container);
+    color: var(--kru-blue-dark);
+}
+
+.kru-btn-outline {
+    background-color: #FFFFFF;
+    border: 1px solid var(--kru-outline-strong);
+    color: var(--kru-blue);
+}
+
+.kru-btn-outline:hover,
+.kru-btn-outline:focus-visible {
+    background-color: var(--kru-surface-container);
+    color: var(--kru-blue-hover);
+}
+
+.kru-btn-ghost-light {
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+}
+
+.kru-btn-ghost-light:hover,
+.kru-btn-ghost-light:focus-visible {
+    background-color: rgba(255, 255, 255, 0.26);
+    color: #FFFFFF;
+}
+
+/* Top App Bar */
+.kru-topbar {
+    height: 64px;
+    background-color: rgba(248, 250, 253, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--kru-outline);
+}
+
+.kru-brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--kru-outline);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kru-workspace-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background-color: var(--kru-blue-container);
+    color: var(--kru-blue-dark);
+}
+
+.kru-search-pill {
+    background-color: var(--kru-surface-container);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    min-height: 44px;
+    padding: 0 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kru-search-pill:focus-within {
+    background-color: #FFFFFF;
+    border-color: rgba(11, 87, 208, 0.35);
+    box-shadow: 0 2px 8px rgba(11, 87, 208, 0.1);
+}
+
+.kru-role-pill {
+    background-color: #FFFFFF;
+    border: 1px solid var(--kru-outline-strong);
+    color: var(--kru-blue);
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 0.875rem;
+    border-radius: 9999px;
+}
+
+.kru-avatar-ring {
+    background: conic-gradient(#EA4335 0deg 90deg, #4285F4 90deg 200deg, #34A853 200deg 290deg, #FBBC05 290deg 360deg);
+    padding: 2.5px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kru-avatar-inner {
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    background-color: var(--kru-teal);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sidebar & Offcanvas Drawer */
+.kru-sidebar-shell {
+    background-color: var(--kru-surface);
+    border-right: 1px solid var(--kru-outline);
+}
+
+@media (min-width: 992px) {
+    .kru-sidebar-shell {
+        width: 268px;
+        flex: 0 0 268px;
+        min-height: calc(100vh - 64px);
+    }
+}
+
+.kru-fab {
+    background-color: var(--kru-sky-fab);
+    color: var(--kru-sky-fab-text);
+    border-radius: 16px;
+    min-height: 52px;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.25), 0 4px 8px rgba(60, 64, 67, 0.12);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+    border: none;
+}
+
+.kru-fab:hover {
+    background-color: var(--kru-sky-fab-hover);
+    color: var(--kru-sky-fab-text);
+    transform: translateY(-1px);
+}
+
+.kru-nav-link {
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--kru-subtext);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.kru-nav-link:hover {
+    background-color: #E8EEF7;
+    color: var(--kru-text);
+}
+
+.kru-nav-link.active {
+    background-color: var(--kru-blue-container);
+    color: var(--kru-blue-dark);
+    font-weight: 600;
+}
+
+.kru-nav-link.active .material-symbols-rounded {
+    color: var(--kru-blue);
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Cards & Hero */
+.kru-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--kru-outline);
+    border-radius: var(--kru-radius-card);
+    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.06);
+}
+
+.kru-hero-card {
+    background: linear-gradient(115deg, #041E49 0%, #0B57D0 100%);
+    color: #FFFFFF;
+    border-radius: var(--kru-radius-card);
+    border: none;
+    box-shadow: 0 4px 12px rgba(11, 87, 208, 0.16);
+}
+
+.kru-hero-subtitle {
+    color: var(--kru-blue-container);
+}
+
+/* Status Badges */
+.kru-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    line-height: 1.2;
+}
+
+.kru-badge-scheduled {
+    background-color: #EDF2FA;
+    color: #0B57D0;
+}
+
+.kru-badge-shipping {
+    background-color: #FEF7E0;
+    color: #8A4B00;
+}
+
+.kru-badge-installed {
+    background-color: #D3E3FD;
+    color: #041E49;
+}
+
+.kru-badge-teardown {
+    background-color: #FCE8E6;
+    color: #B3261E;
+}
+
+.kru-badge-returned {
+    background-color: #E6F4EA;
+    color: #137333;
+}
+
+/* Stepper / Stage Cards */
+.kru-step-card {
+    border: 1px solid var(--kru-outline);
+    background-color: var(--kru-surface);
+    border-radius: 14px;
+    padding: 0.875rem 1rem;
+    min-height: 44px;
+    text-align: left;
+    transition: all 0.18s ease;
+    cursor: pointer;
+    width: 100%;
+}
+
+.kru-step-card:hover {
+    border-color: var(--kru-blue);
+    background-color: #FFFFFF;
+}
+
+.kru-step-card.is-active {
+    background-color: rgba(211, 227, 253, 0.55);
+    border: 2px solid var(--kru-blue);
+}
+
+.kru-step-card.is-done {
+    background-color: rgba(230, 244, 234, 0.55);
+    border-color: rgba(19, 115, 51, 0.35);
+}
+
+/* Mobile Bottom Nav */
+.kru-bottom-nav {
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--kru-outline);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1020;
+}
+
+.kru-bottom-nav-item {
+    min-width: 44px;
+    min-height: 54px;
+    padding: 0.35rem 0.25rem;
+    color: var(--kru-subtext);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 12px;
+}
+
+.kru-bottom-nav-item.active {
+    color: var(--kru-blue);
+    font-weight: 700;
+}
+
+.kru-bottom-nav-item.active .kru-bottom-pill {
+    background-color: var(--kru-blue-container);
+    color: var(--kru-blue-dark);
+}
+
+.kru-bottom-pill {
+    padding: 2px 12px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Upload Photo Box */
+.kru-upload-zone {
+    border: 2px dashed var(--kru-outline-strong);
+    background-color: var(--kru-surface);
+    border-radius: 16px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+/* Main workspace responsive padding */
+.kru-main-area {
+    min-width: 0;
+    flex: 1 1 auto;
+    padding: 1rem;
+    padding-bottom: 5.75rem;
+}
+
+@media (min-width: 768px) {
+    .kru-main-area {
+        padding: 1.5rem;
+        padding-bottom: 5.75rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .kru-main-area {
+        padding: 2rem;
+        padding-bottom: 2.5rem;
+    }
+}
