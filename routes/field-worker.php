@@ -10,4 +10,5 @@ Route::prefix('kru')->name('kru.')->group(function () {
     Route::get('/jadwal', [FieldWorkerController::class, 'jadwal'])->name('jadwal');
     Route::get('/tugas/{id?}', [FieldWorkerController::class, 'detailTugas'])->name('tugas.detail');
     Route::get('/lapor-kerusakan', [FieldWorkerController::class, 'laporKerusakan'])->name('lapor-kerusakan');
+    Route::get('/upah', [FieldWorkerController::class, 'upah'])->name('upah');
 });

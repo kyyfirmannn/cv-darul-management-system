@@ -72,11 +72,11 @@ class KruDummyData
             ],
             [
                 'id' => 'profil',
-                'label' => 'Upah & Profil',
-                'short_label' => 'Profil',
-                'icon' => 'badge',
-                'route' => null,
-                'active_patterns' => ['kru.profil*'],
+                'label' => 'Riwayat Upah & Bonus',
+                'short_label' => 'Upah',
+                'icon' => 'payments',
+                'route' => 'kru.upah',
+                'active_patterns' => ['kru.upah*', 'kru.profil*'],
             ],
         ];
     }
@@ -915,6 +915,213 @@ class KruDummyData
                 'memiliki_armada' => false,
                 'plat_nomor' => null,
                 'id_user' => 'USR-KRU-04',
+            ],
+        ];
+    }
+
+    /**
+     * Ringkasan hak akses dan akumulasi upah milik kru yang sedang login (PRD tabel upah).
+     *
+     * @return array<string, mixed>
+     */
+    public static function payrollSummary(): array
+    {
+        return [
+            'periode_aktif' => 'Desember 2026',
+            'upah_pokok_standar' => 4500000,
+            'catatan_alur' => 'Sesuai PRD: Perhitungan upah & bonus dilakukan oleh Manajer Operasional, dan pembayaran diproses oleh Keuangan.',
+            'rekening_tujuan' => 'BCA •••• 8841 a.n. Ahmad Supriadi',
+        ];
+    }
+
+    /**
+     * Riwayat slip upah & bonus milik kru sendiri (tabel upah: id_upah, id_karyawan, periode, upah, bonus, status_bayar, tanggal_bayar).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function payrollHistory(): array
+    {
+        return [
+            [
+                'id_upah' => 'UPH-2026-12',
+                'id_karyawan' => 'EMP-026-004',
+                'periode' => 'Desember 2026',
+                'periode_kode' => '2026-12',
+                'upah' => 4500000,
+                'bonus' => 250000,
+                'status_bayar' => 'Menunggu Pembayaran',
+                'tanggal_bayar' => 'Jadwal: 28 Des 2026',
+                'metode_bayar' => 'Transfer Bank (Menunggu Verifikasi Keuangan)',
+                'jumlah_tugas_selesai' => 2,
+                'catatan' => 'Bonus dari tugas berstatus Kembali sudah masuk perhitungan; tugas aktif masuk estimasi setelah selesai.',
+                'rincian_tugas' => [
+                    [
+                        'id_jadwal' => 'JDW-038',
+                        'id_pesanan' => 'ORD-038',
+                        'judul_acara' => 'Instalasi Tenda VIP — Klub Golf Sentul',
+                        'tanggal' => '12 Des 2026',
+                        'peran' => 'Koordinator Lapangan',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => true,
+                        'info_armada' => 'Armada B 5678 EF',
+                        'bonus_nominal' => 150000,
+                        'status_bonus' => 'Disetujui',
+                    ],
+                    [
+                        'id_jadwal' => null,
+                        'id_pesanan' => 'ORD-034',
+                        'judul_acara' => 'Bongkar Panggung CSR — Plaza Indonesia',
+                        'tanggal' => '10 Des 2026',
+                        'peran' => 'Kru Pembongkaran',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => false,
+                        'info_armada' => 'Tanpa Armada',
+                        'bonus_nominal' => 100000,
+                        'status_bonus' => 'Disetujui',
+                    ],
+                    [
+                        'id_jadwal' => 'JDW-042',
+                        'id_pesanan' => 'ORD-042',
+                        'judul_acara' => 'Pernikahan Risa & Aldi — Hotel Mulia',
+                        'tanggal' => '14 Des 2026',
+                        'peran' => 'Koordinator Lapangan',
+                        'status_tugas' => 'Dijadwalkan',
+                        'memiliki_armada' => true,
+                        'info_armada' => 'Armada B 1234 CD',
+                        'bonus_nominal' => 150000,
+                        'status_bonus' => 'Estimasi (Tugas Aktif)',
+                        'is_simulated_task' => true,
+                    ],
+                    [
+                        'id_jadwal' => 'JDW-045',
+                        'id_pesanan' => 'ORD-045',
+                        'judul_acara' => 'Cek Lokasi & Persiapan — ICE BSD',
+                        'tanggal' => '14 Des 2026',
+                        'peran' => 'Teknisi Lapangan',
+                        'status_tugas' => 'Dalam_Pengiriman',
+                        'memiliki_armada' => false,
+                        'info_armada' => 'Tanpa Armada',
+                        'bonus_nominal' => 75000,
+                        'status_bonus' => 'Estimasi (Tugas Aktif)',
+                    ],
+                ],
+            ],
+            [
+                'id_upah' => 'UPH-2026-11',
+                'id_karyawan' => 'EMP-026-004',
+                'periode' => 'November 2026',
+                'periode_kode' => '2026-11',
+                'upah' => 4500000,
+                'bonus' => 650000,
+                'status_bayar' => 'Dibayar',
+                'tanggal_bayar' => '28 Nov 2026',
+                'metode_bayar' => 'Transfer Bank BCA •••• 8841',
+                'jumlah_tugas_selesai' => 5,
+                'catatan' => 'Seluruh upah pokok dan bonus 5 penugasan November telah dibayarkan oleh Keuangan.',
+                'rincian_tugas' => [
+                    [
+                        'id_jadwal' => null,
+                        'id_pesanan' => 'ORD-029',
+                        'judul_acara' => 'Resepsi Adat Sunda — Balai Kartini',
+                        'tanggal' => '24 Nov 2026',
+                        'peran' => 'Koordinator Lapangan',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => true,
+                        'info_armada' => 'Armada B 1234 CD',
+                        'bonus_nominal' => 200000,
+                        'status_bonus' => 'Dibayar',
+                    ],
+                    [
+                        'id_jadwal' => null,
+                        'id_pesanan' => 'ORD-025',
+                        'judul_acara' => 'Setup Dekorasi Garden — Mason Pine',
+                        'tanggal' => '17 Nov 2026',
+                        'peran' => 'Koordinator Lapangan',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => true,
+                        'info_armada' => 'Armada D 4321 AB',
+                        'bonus_nominal' => 200000,
+                        'status_bonus' => 'Dibayar',
+                    ],
+                    [
+                        'id_jadwal' => null,
+                        'id_pesanan' => 'ORD-021',
+                        'judul_acara' => 'Survei & Bongkar Tenda — Cimahi Convention',
+                        'tanggal' => '09 Nov 2026',
+                        'peran' => 'Teknisi Lapangan',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => false,
+                        'info_armada' => 'Tanpa Armada',
+                        'bonus_nominal' => 250000,
+                        'status_bonus' => 'Dibayar',
+                    ],
+                ],
+            ],
+            [
+                'id_upah' => 'UPH-2026-10',
+                'id_karyawan' => 'EMP-026-004',
+                'periode' => 'Oktober 2026',
+                'periode_kode' => '2026-10',
+                'upah' => 4500000,
+                'bonus' => 525000,
+                'status_bayar' => 'Dibayar',
+                'tanggal_bayar' => '28 Okt 2026',
+                'metode_bayar' => 'Transfer Bank BCA •••• 8841',
+                'jumlah_tugas_selesai' => 4,
+                'catatan' => 'Pembayaran upah & insentif proyek Oktober lunas.',
+                'rincian_tugas' => [
+                    [
+                        'id_jadwal' => null,
+                        'id_pesanan' => 'ORD-014',
+                        'judul_acara' => 'Wedding Expo Booth — Jakarta Convention Center',
+                        'tanggal' => '21 Okt 2026',
+                        'peran' => 'Koordinator Lapangan',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => true,
+                        'info_armada' => 'Armada B 1234 CD',
+                        'bonus_nominal' => 300000,
+                        'status_bonus' => 'Dibayar',
+                    ],
+                    [
+                        'id_jadwal' => null,
+                        'id_pesanan' => 'ORD-010',
+                        'judul_acara' => 'Instalasi Kursi VIP — Trans Luxury Hotel',
+                        'tanggal' => '11 Okt 2026',
+                        'peran' => 'Kru Lapangan',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => false,
+                        'info_armada' => 'Tanpa Armada',
+                        'bonus_nominal' => 225000,
+                        'status_bonus' => 'Dibayar',
+                    ],
+                ],
+            ],
+            [
+                'id_upah' => 'UPH-2026-09',
+                'id_karyawan' => 'EMP-026-004',
+                'periode' => 'September 2026',
+                'periode_kode' => '2026-09',
+                'upah' => 4500000,
+                'bonus' => 400000,
+                'status_bayar' => 'Dibayar',
+                'tanggal_bayar' => '28 Sep 2026',
+                'metode_bayar' => 'Transfer Bank BCA •••• 8841',
+                'jumlah_tugas_selesai' => 3,
+                'catatan' => 'Pembayaran upah & insentif proyek September lunas.',
+                'rincian_tugas' => [
+                    [
+                        'id_jadwal' => null,
+                        'id_pesanan' => 'ORD-004',
+                        'judul_acara' => 'Resepsi Outdoor — Taman Kajoe Jakarta',
+                        'tanggal' => '19 Sep 2026',
+                        'peran' => 'Koordinator Lapangan',
+                        'status_tugas' => 'Kembali',
+                        'memiliki_armada' => true,
+                        'info_armada' => 'Armada B 5678 EF',
+                        'bonus_nominal' => 400000,
+                        'status_bonus' => 'Dibayar',
+                    ],
+                ],
             ],
         ];
     }

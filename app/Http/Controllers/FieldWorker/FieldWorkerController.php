@@ -75,4 +75,20 @@ class FieldWorkerController extends Controller
             'damageReports' => KruDummyData::damageReports(),
         ]);
     }
+
+    /**
+     * Tampilkan halaman Riwayat Upah & Bonus milik Kru Lapangan (read-only).
+     */
+    public function upah(): View
+    {
+        return view('kru.upah', [
+            'crew' => KruDummyData::crewProfile(),
+            'navItems' => KruDummyData::navItems(),
+            'notifications' => KruDummyData::notifications(),
+            'progress' => KruDummyData::progressSummary(),
+            'statusFlow' => KruDummyData::statusFlow(),
+            'payrollSummary' => KruDummyData::payrollSummary(),
+            'payrollHistory' => KruDummyData::payrollHistory(),
+        ]);
+    }
 }

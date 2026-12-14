@@ -634,3 +634,39 @@ body {
 .kru-dmg-accent-hilang {
     border-left: 4px solid var(--kru-warning);
 }
+
+/* Riwayat Upah & Bonus */
+.kru-pay-badge-paid {
+    background-color: var(--kru-success-bg);
+    color: var(--kru-success);
+}
+
+.kru-pay-badge-pending {
+    background-color: var(--kru-warning-bg);
+    color: var(--kru-warning);
+}
+
+.kru-pay-metric-box {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 0.875rem 1rem;
+}
+
+.kru-table-clean th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--kru-subtext);
+    border-bottom: 1px solid var(--kru-outline);
+    padding: 0.75rem;
+    white-space: nowrap;
+}
+
+.kru-table-clean td {
+    padding: 0.875rem 0.75rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #F1F3F4;
+    font-size: 0.875rem;
+}
