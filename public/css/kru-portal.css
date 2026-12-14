@@ -610,3 +610,27 @@ body {
     justify-content: center;
     flex-shrink: 0;
 }
+
+/* Laporan Kerusakan & Kehilangan */
+.kru-dmg-badge-pending {
+    background-color: var(--kru-warning-bg);
+    color: var(--kru-warning);
+}
+
+.kru-dmg-badge-repair {
+    background-color: var(--kru-blue-container);
+    color: var(--kru-blue-dark);
+}
+
+.kru-dmg-badge-done {
+    background-color: var(--kru-success-bg);
+    color: var(--kru-success);
+}
+
+.kru-dmg-accent-rusak {
+    border-left: 4px solid var(--kru-danger);
+}
+
+.kru-dmg-accent-hilang {
+    border-left: 4px solid var(--kru-warning);
+}

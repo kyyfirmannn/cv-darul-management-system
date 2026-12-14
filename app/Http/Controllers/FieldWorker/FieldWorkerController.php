@@ -58,4 +58,21 @@ class FieldWorkerController extends Controller
             'task' => KruDummyData::findScheduleById($taskId),
         ]);
     }
+
+    /**
+     * Tampilkan halaman Daftar & Form Pelaporan Kerusakan / Kehilangan Barang.
+     */
+    public function laporKerusakan(): View
+    {
+        return view('kru.lapor-kerusakan', [
+            'crew' => KruDummyData::crewProfile(),
+            'navItems' => KruDummyData::navItems(),
+            'notifications' => KruDummyData::notifications(),
+            'progress' => KruDummyData::progressSummary(),
+            'statusFlow' => KruDummyData::statusFlow(),
+            'schedules' => KruDummyData::schedules(),
+            'damageMeta' => KruDummyData::damageReportMeta(),
+            'damageReports' => KruDummyData::damageReports(),
+        ]);
+    }
 }

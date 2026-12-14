@@ -37,7 +37,7 @@
                     class="kru-fab w-100 mb-3"
                     data-bs-dismiss="offcanvas"
                     data-bs-target="#kruDrawer"
-                    onclick="if (typeof window.openDamagePreview === 'function') { window.openDamagePreview(); } else { window.showKruToast('Menu Lapor Kerusakan akan dibuat pada tahap berikutnya.', 'info'); }">
+                    onclick="if (typeof window.openDamagePreview === 'function') { window.openDamagePreview(); } else { window.location.href = '{{ \Illuminate\Support\Facades\Route::has('kru.lapor-kerusakan') ? route('kru.lapor-kerusakan') : '#' }}'; }">
                 <span class="material-symbols-rounded" style="font-size: 22px;">report_problem</span>
                 <span>Lapor Kerusakan</span>
             </button>

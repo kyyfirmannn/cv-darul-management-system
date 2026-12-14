@@ -59,7 +59,7 @@ class KruDummyData
                 'label' => 'Lapor Kerusakan',
                 'short_label' => 'Lapor',
                 'icon' => 'report_problem',
-                'route' => null,
+                'route' => 'kru.lapor-kerusakan',
                 'active_patterns' => ['kru.lapor-kerusakan*'],
             ],
             [
@@ -795,5 +795,127 @@ class KruDummyData
         }
 
         return $schedules[0];
+    }
+
+    /**
+     * Opsi kategori jenis & status tindak lanjut laporan kerusakan/kehilangan (tabel laporan_kerusakan PRD.md).
+     *
+     * @return array<string, mixed>
+     */
+    public static function damageReportMeta(): array
+    {
+        return [
+            'jenis_options' => [
+                [
+                    'kode' => 'rusak',
+                    'kondisi_label' => 'Rusak Ringan',
+                    'keterangan' => 'Barang masih bisa dipakai/diperbaiki ringan di gudang',
+                ],
+                [
+                    'kode' => 'rusak',
+                    'kondisi_label' => 'Rusak Berat',
+                    'keterangan' => 'Tidak layak sewa dan butuh perbaikan besar',
+                ],
+                [
+                    'kode' => 'hilang',
+                    'kondisi_label' => 'Hilang / Kurang',
+                    'keterangan' => 'Unit tidak ditemukan saat pembongkaran / loading',
+                ],
+            ],
+            'status_map' => [
+                'Menunggu_Tindaklanjut' => [
+                    'label' => 'Menunggu Admin Gudang',
+                    'badge_class' => 'kru-dmg-badge-pending',
+                    'icon' => 'pending_actions',
+                ],
+                'Dijadwalkan_Perbaikan' => [
+                    'label' => 'Dijadwalkan Perbaikan',
+                    'badge_class' => 'kru-dmg-badge-repair',
+                    'icon' => 'build_circle',
+                ],
+                'Selesai' => [
+                    'label' => 'Selesai Ditangani',
+                    'badge_class' => 'kru-dmg-badge-done',
+                    'icon' => 'verified',
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Daftar laporan kerusakan & kehilangan milik kru yang sedang masuk (tabel laporan_kerusakan).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function damageReports(): array
+    {
+        return [
+            [
+                'id_laporan' => 'LPR-104',
+                'id_barang' => 'KT-108',
+                'nama_barang' => 'Kursi Tiffany Gold Acrylic',
+                'gudang' => 'Gudang 2 - Dekorasi & Kain',
+                'id_pesanan' => 'ORD-047',
+                'id_jadwal' => 'JDW-047',
+                'judul_acara' => 'Pernikahan Budi & Ani',
+                'jumlah' => 2,
+                'satuan' => 'Pcs',
+                'jenis' => 'rusak',
+                'kondisi_label' => 'Rusak Ringan',
+                'deskripsi' => 'Kaki penyangga 2 unit kursi retak saat proses pemindahan di area taman venue.',
+                'bukti_foto' => 'foto_kursi_tiffany_retak.jpg',
+                'status' => 'Menunggu_Tindaklanjut',
+                'jadwal_perbaikan' => 'Belum dijadwalkan',
+                'waktu_lapor' => 'Hari ini, 11:20 WIB',
+                'status_tugas_saat_lapor' => 'Dipasang',
+                'memiliki_armada' => true,
+                'plat_nomor' => 'D 4321 AB',
+                'id_user' => 'USR-KRU-04',
+            ],
+            [
+                'id_laporan' => 'LPR-101',
+                'id_barang' => 'PG-301',
+                'nama_barang' => 'Panggung Rigging 10×12m',
+                'gudang' => 'Gudang 1 - Besi',
+                'id_pesanan' => 'ORD-049',
+                'id_jadwal' => 'JDW-049',
+                'judul_acara' => 'Pembongkaran Resepsi Grand Ballroom',
+                'jumlah' => 1,
+                'satuan' => 'Set',
+                'jenis' => 'rusak',
+                'kondisi_label' => 'Rusak Berat',
+                'deskripsi' => 'Satu batang besi penyangga samping melengkung dan pengunci clamp patah saat pembongkaran.',
+                'bukti_foto' => 'foto_rigging_melengkung.jpg',
+                'status' => 'Dijadwalkan_Perbaikan',
+                'jadwal_perbaikan' => '17 Des 2026, 09:00 WIB (Bengkel Gudang 1)',
+                'waktu_lapor' => 'Kemarin, 22:15 WIB',
+                'status_tugas_saat_lapor' => 'Dalam_Pembongkaran',
+                'memiliki_armada' => true,
+                'plat_nomor' => 'B 1234 CD',
+                'id_user' => 'USR-KRU-04',
+            ],
+            [
+                'id_laporan' => 'LPR-098',
+                'id_barang' => 'BL-602',
+                'nama_barang' => 'Misty Fan / Blower Air',
+                'gudang' => 'Gudang 3 - Elektrikal',
+                'id_pesanan' => 'ORD-045',
+                'id_jadwal' => 'JDW-045',
+                'judul_acara' => 'Cek Lokasi & Persiapan Tenda — Gathering Korporat ABC',
+                'jumlah' => 1,
+                'satuan' => 'Unit',
+                'jenis' => 'hilang',
+                'kondisi_label' => 'Hilang / Kurang',
+                'deskripsi' => 'Selang cadangan dan nozzle semprot tidak ditemukan di tas perlengkapan saat pengecekan tanpa armada.',
+                'bukti_foto' => 'foto_kelengkapan_blower.jpg',
+                'status' => 'Selesai',
+                'jadwal_perbaikan' => 'Penggantian sparepart selesai 13 Des 2026',
+                'waktu_lapor' => '13 Des 2026, 19:40 WIB',
+                'status_tugas_saat_lapor' => 'Dalam_Pengiriman',
+                'memiliki_armada' => false,
+                'plat_nomor' => null,
+                'id_user' => 'USR-KRU-04',
+            ],
+        ];
     }
 }
