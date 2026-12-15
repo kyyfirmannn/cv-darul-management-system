@@ -1,31 +1,31 @@
 <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden lg:flex">
     <div class="p-4 space-y-6">
         <!-- Tombol Buat Pesanan -->
-        <button onclick="window.location.href='/pesanan/baru'" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-full shadow-sm flex items-center justify-center space-x-2 transition text-sm">
+        <a href="{{ route('client.catalog') }}" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-full shadow-sm flex items-center justify-center space-x-2 transition text-sm">
             <i class="fa-solid fa-plus"></i>
             <span>Pesan Baru WO</span>
-        </button>
+        </a>
 
         <!-- Menu Navigasi Utama -->
         <nav class="space-y-1">
-            <a href="/pesanan/baru" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
+            <a href="{{ route('client.dashboard') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
                 <i class="fa-solid fa-house w-5 text-center text-slate-400"></i>
                 <span>Beranda Klien</span>
             </a>
-            <a href="/pesanan/baru" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
+            <a href="{{ route('client.catalog') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
                 <i class="fa-solid fa-box-archive w-5 text-center text-slate-400"></i>
                 <span>Pesan Perlengkapan</span>
             </a>
-            <a href="/pesanan/lacak" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
+            <a href="{{ route('client.tracking') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
                 <i class="fa-solid fa-truck-fast w-5 text-center text-slate-400"></i>
                 <span class="flex-1">Pesanan & Lacak</span>
                 <span class="bg-slate-200 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full">3</span>
             </a>
-            <a href="/invoice" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
+            <a href="{{ route('client.invoices') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
                 <i class="fa-solid fa-file-invoice-dollar w-5 text-center text-slate-400"></i>
                 <span>Invoice & Tagihan</span>
             </a>
-            <a href="/profil" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
+            <a href="{{ route('client.profile') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-slate-50 text-sm font-medium transition">
                 <i class="fa-solid fa-id-card w-5 text-center text-slate-400"></i>
                 <span>Profil Mitra WO</span>
             </a>

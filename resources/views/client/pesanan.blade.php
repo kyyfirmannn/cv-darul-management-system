@@ -78,7 +78,7 @@
         </svg>
       </button>
 
-      <a href="#" class="flex items-center gap-2.5 group">
+      <a href="{{ route('client.dashboard') }}" class="flex items-center gap-2.5 group">
         <!-- Logo Rumah / Toko Biru -->
         <div class="w-9 h-9 rounded-xl bg-white border border-gray-200/80 shadow-xs flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
@@ -165,32 +165,32 @@
       <div>
         <!-- Tombol Utama '+ Pesan Baru WO' -->
         <div class="mb-5 px-1">
-          <button type="button" onclick="goToStep(1)" class="flex items-center gap-3 bg-[#c2e7ff] hover:bg-[#b3dffc] active:scale-[0.99] text-[#001d35] font-medium text-sm px-5 py-3.5 rounded-2xl shadow-sm hover:shadow transition-all cursor-pointer">
+          <a href="{{ route('client.catalog') }}" class="flex items-center gap-3 bg-[#c2e7ff] hover:bg-[#b3dffc] active:scale-[0.99] text-[#001d35] font-medium text-sm px-5 py-3.5 rounded-2xl shadow-sm hover:shadow transition-all cursor-pointer">
             <svg class="w-5 h-5 text-[#001d35]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
             </svg>
             <span>Pesan Baru WO</span>
-          </button>
+          </a>
         </div>
 
         <!-- Daftar Menu Navigasi -->
         <nav class="space-y-1" aria-label="Navigasi Portal">
-          <button type="button" onclick="selectNav(this, 'Beranda Klien')" class="nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
+          <a href="{{ route('client.dashboard') }}" class="nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
             <svg class="w-5 h-5 text-gray-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
             </svg>
             <span>Beranda Klien</span>
-          </button>
+          </a>
 
           <!-- Item Aktif: Pesan Perlengkapan -->
-          <button type="button" onclick="selectNav(this, 'Pesan Perlengkapan')" class="nav-item active w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#d3e3fd] text-[#041e49] transition-colors">
+          <a href="{{ route('client.catalog') }}" class="nav-item active w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-semibold bg-[#d3e3fd] text-[#041e49] transition-colors">
             <svg class="w-5 h-5 text-[#0b57d0] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
             </svg>
             <span>Pesan Perlengkapan</span>
-          </button>
+          </a>
 
-          <button type="button" onclick="selectNav(this, 'Pesanan & Lacak')" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
+          <a href="{{ route('client.tracking') }}" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
             <div class="flex items-center gap-3.5">
               <svg class="w-5 h-5 text-gray-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
@@ -199,21 +199,21 @@
               <span>Pesanan & Lacak</span>
             </div>
             <span class="bg-[#f9dedc] text-[#410e0b] text-xs font-semibold px-2 py-0.5 rounded-full">3</span>
-          </button>
+          </a>
 
-          <button type="button" onclick="selectNav(this, 'Invoice & Tagihan')" class="nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
+          <a href="{{ route('client.invoices') }}" class="nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
             <svg class="w-5 h-5 text-gray-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
             </svg>
             <span>Invoice & Tagihan</span>
-          </button>
+          </a>
 
-          <button type="button" onclick="selectNav(this, 'Profil Mitra WO')" class="nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
+          <a href="{{ route('client.profile') }}" class="nav-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200/60 transition-colors">
             <svg class="w-5 h-5 text-gray-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
             </svg>
             <span>Profil Mitra WO</span>
-          </button>
+          </a>
         </nav>
       </div>
 
