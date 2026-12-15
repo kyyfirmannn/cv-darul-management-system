@@ -67,7 +67,7 @@ class KruDummyData
                 'label' => 'Peta & Posisi GPS',
                 'short_label' => 'GPS',
                 'icon' => 'map',
-                'route' => null,
+                'route' => 'kru.gps',
                 'active_patterns' => ['kru.gps*'],
             ],
             [
@@ -1122,6 +1122,149 @@ class KruDummyData
                         'status_bonus' => 'Dibayar',
                     ],
                 ],
+            ],
+        ];
+    }
+
+    /**
+     * Data rute perjalanan, titik gudang asal, lokasi acara, dan koordinat simulasi GPS per tugas kru.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function routeTrackingData(): array
+    {
+        return [
+            'JDW-042' => [
+                'gudang' => [
+                    'nama' => 'Gudang 1 - Besi Padalarang',
+                    'alamat' => 'Jl. Raya Padalarang No. 45, Kab. Bandung Barat',
+                    'lat' => -6.84270,
+                    'lng' => 107.47540,
+                ],
+                'venue' => [
+                    'nama' => 'Hotel Mulia, Senayan — Grand Ballroom',
+                    'alamat' => 'Jl. Asia Afrika, Senayan, Jakarta Pusat',
+                    'lat' => -6.22440,
+                    'lng' => 106.79880,
+                ],
+                'waypoints' => [
+                    ['lat' => -6.84270, 'lng' => 107.47540, 'label' => 'Gudang 1 Padalarang (Berangkat)', 'eta' => '95 Menit', 'speed' => '0 km/j'],
+                    ['lat' => -6.69520, 'lng' => 107.43450, 'label' => 'Tol Cipularang KM 92 — Purwakarta', 'eta' => '68 Menit', 'speed' => '58 km/j'],
+                    ['lat' => -6.44080, 'lng' => 107.30360, 'label' => 'Simpang Cikopo — Tol Jakarta-Cikampek', 'eta' => '45 Menit', 'speed' => '64 km/j'],
+                    ['lat' => -6.27980, 'lng' => 107.04320, 'label' => 'Gerbang Tol Bekasi Barat', 'eta' => '24 Menit', 'speed' => '48 km/j'],
+                    ['lat' => -6.24490, 'lng' => 106.87120, 'label' => 'Tol Dalam Kota — Cawang / Semanggi', 'eta' => '11 Menit', 'speed' => '36 km/j'],
+                    ['lat' => -6.22440, 'lng' => 106.79880, 'label' => 'Tiba di Hotel Mulia, Senayan', 'eta' => 'Lokasi Tercapai', 'speed' => '0 km/j'],
+                ],
+                'initial_waypoint_index' => 2,
+                'jarak_estimasi' => '128 km',
+            ],
+            'JDW-045' => [
+                'gudang' => [
+                    'nama' => 'Hub Padalarang & Cikarang',
+                    'alamat' => 'Jl. Raya Padalarang No. 45, Kab. Bandung Barat',
+                    'lat' => -6.84270,
+                    'lng' => 107.47540,
+                ],
+                'venue' => [
+                    'nama' => 'ICE BSD, Hall 3 Tangerang',
+                    'alamat' => 'Jl. BSD Grand Boulevard Raya No. 1, Tangerang',
+                    'lat' => -6.30060,
+                    'lng' => 106.63680,
+                ],
+                'waypoints' => [
+                    ['lat' => -6.84270, 'lng' => 107.47540, 'label' => 'Hub Padalarang', 'eta' => '115 Menit', 'speed' => '0 km/j'],
+                    ['lat' => -6.54800, 'lng' => 107.38200, 'label' => 'Tol Cipularang — Karawang Timur', 'eta' => '80 Menit', 'speed' => '60 km/j'],
+                    ['lat' => -6.29250, 'lng' => 106.79600, 'label' => 'Tol JORR — Pondok Indah', 'eta' => '25 Menit', 'speed' => '45 km/j'],
+                    ['lat' => -6.30060, 'lng' => 106.63680, 'label' => 'ICE BSD, Hall 3 Tangerang', 'eta' => 'Lokasi Tercapai', 'speed' => '0 km/j'],
+                ],
+                'initial_waypoint_index' => 1,
+                'jarak_estimasi' => '154 km',
+            ],
+            'JDW-047' => [
+                'gudang' => [
+                    'nama' => 'Gudang 2 & 3 — Cimahi',
+                    'alamat' => 'Jl. Cimindi Raya No. 112, Cimahi',
+                    'lat' => -6.89350,
+                    'lng' => 107.55820,
+                ],
+                'venue' => [
+                    'nama' => 'Gedung Sate Convention, Bandung',
+                    'alamat' => 'Jl. Diponegoro No. 22, Kota Bandung',
+                    'lat' => -6.90250,
+                    'lng' => 107.61880,
+                ],
+                'waypoints' => [
+                    ['lat' => -6.89350, 'lng' => 107.55820, 'label' => 'Gudang Cimindi (Berangkat)', 'eta' => '25 Menit', 'speed' => '0 km/j'],
+                    ['lat' => -6.88910, 'lng' => 107.58190, 'label' => 'Jl. Dr. Djunjunan (Pasteur)', 'eta' => '14 Menit', 'speed' => '34 km/j'],
+                    ['lat' => -6.89760, 'lng' => 107.60320, 'label' => 'Flyover Pasupati — Cihampelas', 'eta' => '6 Menit', 'speed' => '32 km/j'],
+                    ['lat' => -6.90250, 'lng' => 107.61880, 'label' => 'Gedung Sate Convention, Bandung', 'eta' => 'Lokasi Tercapai', 'speed' => '0 km/j'],
+                ],
+                'initial_waypoint_index' => 3,
+                'jarak_estimasi' => '9.4 km',
+            ],
+            'JDW-049' => [
+                'gudang' => [
+                    'nama' => 'Gudang 1 - Besi Padalarang',
+                    'alamat' => 'Jl. Raya Padalarang No. 45, Kab. Bandung Barat',
+                    'lat' => -6.84270,
+                    'lng' => 107.47540,
+                ],
+                'venue' => [
+                    'nama' => 'Grand Ballroom, Jakarta Pusat',
+                    'alamat' => 'Jl. M.H. Thamrin, Jakarta Pusat',
+                    'lat' => -6.19510,
+                    'lng' => 106.82300,
+                ],
+                'waypoints' => [
+                    ['lat' => -6.84270, 'lng' => 107.47540, 'label' => 'Gudang 1 Padalarang', 'eta' => '100 Menit', 'speed' => '0 km/j'],
+                    ['lat' => -6.35100, 'lng' => 107.17200, 'label' => 'Tol Jakarta-Cikampek KM 31', 'eta' => '42 Menit', 'speed' => '62 km/j'],
+                    ['lat' => -6.22480, 'lng' => 106.85420, 'label' => 'Pancoran — Kuningan', 'eta' => '15 Menit', 'speed' => '28 km/j'],
+                    ['lat' => -6.19510, 'lng' => 106.82300, 'label' => 'Grand Ballroom, Jakarta Pusat', 'eta' => 'Lokasi Tercapai', 'speed' => '0 km/j'],
+                ],
+                'initial_waypoint_index' => 3,
+                'jarak_estimasi' => '132 km',
+            ],
+            'JDW-051' => [
+                'gudang' => [
+                    'nama' => 'Gudang 1 - Besi Padalarang',
+                    'alamat' => 'Jl. Raya Padalarang No. 45, Kab. Bandung Barat',
+                    'lat' => -6.84270,
+                    'lng' => 107.47540,
+                ],
+                'venue' => [
+                    'nama' => 'Komplek Kota Baru Parahyangan, Padalarang',
+                    'alamat' => 'Jl. Parahyangan Raya, Padalarang',
+                    'lat' => -6.86320,
+                    'lng' => 107.47790,
+                ],
+                'waypoints' => [
+                    ['lat' => -6.84270, 'lng' => 107.47540, 'label' => 'Gudang 1 Padalarang', 'eta' => '10 Menit', 'speed' => '0 km/j'],
+                    ['lat' => -6.85310, 'lng' => 107.47650, 'label' => 'Simpang Gerbang Tol Padalarang', 'eta' => '5 Menit', 'speed' => '30 km/j'],
+                    ['lat' => -6.86320, 'lng' => 107.47790, 'label' => 'Kota Baru Parahyangan', 'eta' => 'Lokasi Tercapai', 'speed' => '0 km/j'],
+                ],
+                'initial_waypoint_index' => 0,
+                'jarak_estimasi' => '3.2 km',
+            ],
+            'JDW-038' => [
+                'gudang' => [
+                    'nama' => 'Gudang 1 - Besi Padalarang',
+                    'alamat' => 'Jl. Raya Padalarang No. 45, Kab. Bandung Barat',
+                    'lat' => -6.84270,
+                    'lng' => 107.47540,
+                ],
+                'venue' => [
+                    'nama' => 'Klub Golf Sentul Highlands, Bogor',
+                    'alamat' => 'Sentul City, Kab. Bogor',
+                    'lat' => -6.57820,
+                    'lng' => 106.87120,
+                ],
+                'waypoints' => [
+                    ['lat' => -6.84270, 'lng' => 107.47540, 'label' => 'Gudang 1 Padalarang', 'eta' => '110 Menit', 'speed' => '0 km/j'],
+                    ['lat' => -6.47200, 'lng' => 107.11000, 'label' => 'Tol Cipularang — Cibubur Link', 'eta' => '45 Menit', 'speed' => '55 km/j'],
+                    ['lat' => -6.57820, 'lng' => 106.87120, 'label' => 'Klub Golf Sentul Highlands', 'eta' => 'Lokasi Tercapai', 'speed' => '0 km/j'],
+                ],
+                'initial_waypoint_index' => 0,
+                'jarak_estimasi' => '118 km',
             ],
         ];
     }

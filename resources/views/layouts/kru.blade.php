@@ -17,6 +17,8 @@
 
     {{-- Stylesheet Khusus Portal Kru --}}
     <link rel="stylesheet" href="{{ asset('css/kru-portal.css') }}">
+
+    @stack('styles')
 </head>
 <body>
     {{-- Top App Bar Reusable --}}

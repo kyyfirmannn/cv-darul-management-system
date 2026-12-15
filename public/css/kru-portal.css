@@ -670,3 +670,81 @@ body {
     border-bottom: 1px solid #F1F3F4;
     font-size: 0.875rem;
 }
+
+/* Peta & Rute Live (Leaflet.js + OpenStreetMap) */
+.kru-leaflet-map {
+    width: 100%;
+    height: 360px;
+    border-radius: 0 0 var(--kru-radius-card) var(--kru-radius-card);
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .kru-leaflet-map {
+        height: 450px;
+    }
+}
+
+.kru-map-pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 9999px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    border: 2px solid #FFFFFF;
+}
+
+.kru-map-pin-warehouse {
+    background-color: var(--kru-blue-dark);
+    color: #FFFFFF;
+}
+
+.kru-map-pin-venue {
+    background-color: var(--kru-success);
+    color: #FFFFFF;
+}
+
+.kru-map-pin-truck {
+    background-color: var(--kru-blue);
+    color: #FFFFFF;
+    position: relative;
+}
+
+.kru-map-pin-truck.is-moving::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    border: 2px solid var(--kru-blue);
+    animation: kruGpsPulse 1.8s infinite;
+    pointer-events: none;
+}
+
+@keyframes kruGpsPulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+    70% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+.kru-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: #188038;
+    display: inline-block;
+    animation: kruGpsPulse 1.5s infinite;
+}

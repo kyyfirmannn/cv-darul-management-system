@@ -478,12 +478,18 @@
 
                     <button type="button"
                             id="btnDetailSendGps"
-                            class="kru-btn kru-btn-primary w-100 mb-3"
+                            class="kru-btn kru-btn-primary w-100 mb-2"
                             style="min-height: 48px;"
                             onclick="sendDetailGpsPosition()">
                         <span class="material-symbols-rounded" style="font-size: 20px;">my_location</span>
                         <span>Kirim Lokasi Armada Sekarang</span>
                     </button>
+
+                    <a href="{{ route('kru.gps', ['id' => $task['id_jadwal']]) }}"
+                       class="kru-btn kru-btn-outline w-100 mb-3">
+                        <span class="material-symbols-rounded" style="font-size: 19px;">map</span>
+                        <span>Buka Peta &amp; Rute Live</span>
+                    </a>
 
                     <div class="fw-semibold small text-dark mb-2">Riwayat Pengiriman Posisi</div>
                     <div id="gpsHistoryList" class="d-flex flex-column gap-2"></div>

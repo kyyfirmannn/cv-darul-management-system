@@ -91,4 +91,26 @@ class FieldWorkerController extends Controller
             'payrollHistory' => KruDummyData::payrollHistory(),
         ]);
     }
+
+    /**
+     * Tampilkan halaman Peta & Rute Live Armada (Leaflet.js + OpenStreetMap).
+     */
+    public function petaRute(?string $id = null): View
+    {
+        $taskId = $id ?: KruDummyData::defaultTaskDetailId();
+        $task = KruDummyData::findScheduleById($taskId);
+        $routes = KruDummyData::routeTrackingData();
+        $routeInfo = $routes[$task['id_jadwal']] ?? reset($routes);
+
+        return view('kru.peta-rute', [
+            'crew' => KruDummyData::crewProfile(),
+            'navItems' => KruDummyData::navItems(),
+            'notifications' => KruDummyData::notifications(),
+            'progress' => KruDummyData::progressSummary(),
+            'statusFlow' => KruDummyData::statusFlow(),
+            'schedules' => KruDummyData::schedules(),
+            'task' => $task,
+            'routeInfo' => $routeInfo,
+        ]);
+    }
 }
