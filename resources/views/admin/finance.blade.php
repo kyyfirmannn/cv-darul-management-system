@@ -11,8 +11,8 @@
   @endphp
 
   <x-admin.page-header
-    title="Keuangan, Invoice Klien &amp; Payroll Kru"
-    subtitle="Pengelolaan kas operasional mingguan, tagihan Wedding Organizer, serta perhitungan &amp; pembayaran upah kru."
+    title="Keuangan, Invoice Klien & Payroll Kru"
+    subtitle="Pengelolaan kas operasional mingguan, tagihan Wedding Organizer, serta perhitungan dan pembayaran upah kru."
   >
     <x-slot:actions>
       @if ($can['manage_dana_operasional'])
@@ -66,7 +66,7 @@
             @foreach (array_slice($operationalCash['expenses'], 0, 3) as $ex)
               <div class="d-flex align-items-center justify-content-between gap-2" style="font-size: 12px;">
                 <span class="text-truncate">{{ $ex['ket'] }} <span style="color: var(--g-muted);">({{ $ex['tgl'] }})</span></span>
-                <span class="fw-semibold flex-shrink-0" style="color: var(--g-red-text);">-{{ AdminPortalData::formatRupiah($ex['nominal']) }}</span>
+                <span class="fw-semibold flex-shrink-0" style="color: var(--g-red-text);">{{ AdminPortalData::formatRupiah(-$ex['nominal']) }}</span>
               </div>
             @endforeach
           </div>
@@ -112,7 +112,7 @@
   {{-- Tabel Upah & Bonus Kru --}}
   <div class="mb-4">
     <x-admin.table
-      title="Daftar Gaji Kru Lapangan &amp; Insentif Proyek"
+      title="Daftar Gaji Kru Lapangan & Insentif Proyek"
       subtitle="{{ $can['calc_upah'] ? 'Ubah nominal Insentif Bonus Proyek untuk menghitung total penerimaan kru.' : 'Rincian upah pokok dan bonus proyek personel lapangan.' }}"
       badge="{{ count($payroll) }} Personel"
     >
@@ -360,11 +360,11 @@
 
           <div class="pt-2 border-top d-flex justify-content-between" style="font-size: 12px; color: var(--g-subtext);">
             <span>Diskon Kemitraan</span>
-            <span id="invModDiscount">Rp 0</span>
+            <span id="invModDiscount">{{ AdminPortalData::formatRupiah(0) }}</span>
           </div>
           <div class="pt-1 d-flex justify-content-between font-display fw-bold" style="font-size: 1rem; color: var(--g-blue);">
             <span>Total Tagihan</span>
-            <span id="invModTotal">Rp 0</span>
+            <span id="invModTotal">{{ AdminPortalData::formatRupiah(0) }}</span>
           </div>
         </div>
         <div class="modal-footer border-top">
@@ -386,8 +386,11 @@
     let weeklyLimit = {{ $operationalCash['weekly_limit'] }};
     let kasUsed = {{ $operationalCash['used'] }};
 
+    const rupiah = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+
     function fmtRp(num) {
-      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+      const amount = Math.round(Number(num) || 0);
+      return (amount < 0 ? '-Rp' : 'Rp') + rupiah.format(Math.abs(amount));
     }
 
     function recalcPayrollTotal() {
@@ -458,7 +461,7 @@
         const div = document.createElement('div');
         div.className = 'd-flex align-items-center justify-content-between gap-2';
         div.style.fontSize = '12px';
-        div.innerHTML = '<span class="text-truncate">' + ket + ' <span style="color:var(--g-muted);">(Baru saja)</span></span><span class="fw-semibold flex-shrink-0" style="color:var(--g-red-text);">-' + fmtRp(nom) + '</span>';
+        div.innerHTML = '<span class="text-truncate">' + ket + ' <span style="color:var(--g-muted);">(Baru saja)</span></span><span class="fw-semibold flex-shrink-0" style="color:var(--g-red-text);">' + fmtRp(-nom) + '</span>';
         list.prepend(div);
       }
 
@@ -490,7 +493,7 @@
       document.getElementById('invModClient').textContent = 'Client ID: ' + inv.client_id;
       document.getElementById('invModDate').textContent = inv.tanggal;
       document.getElementById('invModMethod').textContent = inv.metode;
-      document.getElementById('invModDiscount').textContent = '-' + fmtRp(inv.diskon);
+      document.getElementById('invModDiscount').textContent = fmtRp(-inv.diskon);
       document.getElementById('invModTotal').textContent = fmtRp(net);
 
       const itemsWrap = document.getElementById('invModItems');

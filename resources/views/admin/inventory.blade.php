@@ -12,15 +12,28 @@
   @endphp
 
   <x-admin.page-header
-    title="Manajemen Stok Terpusat &amp; Multi-Gudang"
+    title="Manajemen Stok Terpusat & Multi-Gudang"
     subtitle="Pantau ketersediaan aset multi-gudang secara real-time dengan metode pengeluaran LIFO."
   >
     <x-slot:actions>
       @if ($can['export_reports'])
-        <button type="button" onclick="InventoryPage.exportCSV()" class="btn-g-outline">
-          <span class="material-symbols-rounded" style="font-size: 18px; color: var(--g-green-solid);">table_view</span>
-          <span>Ekspor CSV/Excel</span>
-        </button>
+        <div class="btn-group" role="group" aria-label="Ekspor inventaris">
+          <button id="exportExcel" type="button" class="btn-g-outline rounded-end-0 pe-3"
+                  onclick="InventoryPage.exportReport('xlsx')">
+            <span class="material-symbols-rounded" aria-hidden="true" style="font-size: 18px; color: var(--g-green-solid);">table_view</span>
+            <span aria-live="polite">Ekspor Excel</span>
+          </button>
+          <button type="button" class="btn-g-outline rounded-start-0 border-start-0 px-2"
+                  data-bs-toggle="dropdown" aria-expanded="false" aria-label="Format ekspor lainnya">
+            <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end g-dropdown-menu p-2">
+            <button type="button" class="dropdown-item rounded-4 py-2" onclick="InventoryPage.exportReport('csv')">
+              <span class="d-block fw-semibold">Ekspor CSV</span>
+              <small class="text-secondary">Data tabel tanpa format visual</small>
+            </button>
+          </div>
+        </div>
       @endif
 
       @if ($can['manage_inventory'])
@@ -111,8 +124,12 @@
       <div
         class="col-12 col-md-6"
         data-inv-card="{{ $item['id'] }}"
+        data-name="{{ $item['nama'] }}"
         data-warehouse="{{ $item['gudang'] }}"
         data-category="{{ $item['kategori'] }}"
+        data-terkunci="{{ $item['terkunci'] }}"
+        data-harga="{{ $item['harga'] }}"
+        data-satuan="{{ $item['satuan'] }}"
         data-total="{{ $item['total'] }}"
         data-bagus="{{ $item['bagus'] }}"
         data-rusak="{{ $item['rusak'] }}"
@@ -167,7 +184,7 @@
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
             <span style="font-size: 12px; color: var(--g-subtext);">
               Siap Sewa Bebas:
-              <strong style="color: {{ $bebasSewa < 15 ? 'var(--g-red-text)' : 'var(--g-green-text)' }};">{{ $bebasSewa }} Unit</strong>
+              <strong data-field="bebas" style="color: {{ $bebasSewa < 15 ? 'var(--g-red-text)' : 'var(--g-green-text)' }};">{{ $bebasSewa }} Unit</strong>
             </span>
             <div class="d-flex flex-wrap align-items-center gap-2">
               @if ($can['manage_kerusakan'] && $item['rusak'] > 0)
@@ -204,9 +221,9 @@
   @if ($can['view_mutasi_qc'])
     <div class="mb-4">
       <x-admin.table
-        title="Mutasi Barang Masuk/Keluar &amp; Quality Control"
+        title="Mutasi Barang Masuk/Keluar & Quality Control"
         subtitle="Alur pengeluaran LIFO dan pemeriksaan kondisi saat kembali ke gudang"
-        badge="QC &amp; Logistik"
+        badge="QC & Logistik"
       >
         <x-slot:head>
           <th>ID Mutasi</th>
@@ -259,7 +276,7 @@
   {{-- Laporan Kerusakan & Riwayat Stok Opname --}}
   <div class="row g-4">
     <div class="col-12 col-xl-6">
-      <x-admin.table title="Laporan Kerusakan &amp; Perbaikan" subtitle="Tindak lanjut aset rusak atau hilang" badge="{{ count($damageReports) }} Laporan">
+      <x-admin.table title="Laporan Kerusakan & Perbaikan" subtitle="Tindak lanjut aset rusak atau hilang" badge="{{ count($damageReports) }} Laporan">
         <x-slot:head>
           <th>Barang</th>
           <th>Jml</th>
@@ -419,13 +436,24 @@
 @endsection
 
 @push('scripts')
+@if ($can['export_reports'])
+  <script src="{{ asset('js/inventory-export.js') }}"></script>
+@endif
 <script>
   window.InventoryPage = (function () {
     let whFilter = 'Semua Gudang';
     let catFilter = 'Semua';
 
+    function searchTerm() {
+      return (document.getElementById('adminGlobalSearch')?.value || document.getElementById('adminMobileSearch')?.value || '').trim();
+    }
+
+    function availableStock(card) {
+      return Math.max(0, Number(card.dataset.bagus) - Number(card.dataset.terkunci));
+    }
+
     function applyFilters() {
-      const q = (document.getElementById('adminGlobalSearch')?.value || document.getElementById('adminMobileSearch')?.value || '').trim().toLowerCase();
+      const q = searchTerm().toLowerCase();
       let sumTotal = 0, sumBagus = 0, sumRusak = 0;
 
       document.querySelectorAll('[data-inv-card]').forEach((card) => {
@@ -436,6 +464,10 @@
         card.classList.toggle('d-none', !show);
 
         if (show) {
+          const available = availableStock(card);
+          const label = card.querySelector('[data-field="bebas"]');
+          label.textContent = available.toLocaleString('id-ID') + ' Unit';
+          label.style.color = available < 15 ? 'var(--g-red-text)' : 'var(--g-green-text)';
           sumTotal += parseInt(card.getAttribute('data-total') || '0', 10);
           sumBagus += parseInt(card.getAttribute('data-bagus') || '0', 10);
           sumRusak += parseInt(card.getAttribute('data-rusak') || '0', 10);
@@ -526,38 +558,44 @@
       AdminPortal.showSnackbar('Master barang "' + nama + '" dicatat (pratinjau UI).');
     }
 
-    function exportCSV() {
-      const rows = [['ID', 'Nama_Barang', 'Kategori', 'Gudang', 'Total', 'Bagus', 'Rusak']];
-      document.querySelectorAll('[data-inv-card]:not(.d-none)').forEach((card) => {
-        rows.push([
-          card.getAttribute('data-inv-card'),
-          '"' + (card.querySelector('h2')?.textContent?.trim() || '') + '"',
-          card.getAttribute('data-category'),
-          '"' + card.getAttribute('data-warehouse') + '"',
-          card.getAttribute('data-total'),
-          card.getAttribute('data-bagus'),
-          card.getAttribute('data-rusak'),
-        ]);
-      });
-      const csv = rows.map((r) => r.join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Laporan_Inventaris_CV_Darul.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      AdminPortal.showSnackbar('Laporan Inventaris CSV berhasil diunduh!');
+    async function exportReport(format) {
+      const button = document.getElementById('exportExcel');
+      if (!button || button.disabled) return;
+      const cards = document.querySelectorAll('#inventoryGrid [data-inv-card]:not(.d-none)');
+      if (!cards.length) {
+        AdminPortal.showSnackbar('Tidak ada barang untuk diekspor. Ubah filter atau pencarian.', 'info');
+        return;
+      }
+
+      const items = Array.from(cards, (card) => ({
+        ...card.dataset,
+        available: availableStock(card),
+      }));
+      const label = button.querySelector('[aria-live]');
+      button.disabled = true;
+      label.textContent = 'Menyiapkan…';
+      try {
+        await InventoryExport.download(format, items, { warehouse: whFilter, category: catFilter, search: searchTerm() });
+        AdminPortal.showSnackbar('Laporan ' + items.length + ' jenis barang siap diunduh.', 'download');
+      } catch (error) {
+        console.error(error);
+        AdminPortal.showSnackbar('Ekspor gagal. Coba lagi atau pilih format CSV.', 'error');
+      } finally {
+        button.disabled = false;
+        label.textContent = 'Ekspor Excel';
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('adminGlobalSearch')?.addEventListener('input', applyFilters);
-      document.getElementById('adminMobileSearch')?.addEventListener('input', applyFilters);
+      const searches = document.querySelectorAll('#adminGlobalSearch, #adminMobileSearch');
+      searches.forEach(input => input.addEventListener('input', () => {
+        searches.forEach(other => { if (other !== input) other.value = input.value; });
+        applyFilters();
+      }));
+      applyFilters();
     });
 
-    return { setWarehouse, setCategory, openOpnameModal, submitOpname, repairItem, submitNewItem, exportCSV };
+    return { setWarehouse, setCategory, openOpnameModal, submitOpname, repairItem, submitNewItem, exportReport };
   })();
 </script>
 @endpush

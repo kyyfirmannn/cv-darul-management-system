@@ -11,7 +11,7 @@
   @endphp
 
   <x-admin.page-header
-    title="Log Audit &amp; Notifikasi Sistem"
+    title="Log Audit & Notifikasi Sistem"
     subtitle="Pemantauan perubahan stok, status pesanan, transaksi keuangan, serta laporan kerusakan beserta pelakunya."
   >
     <x-slot:actions>

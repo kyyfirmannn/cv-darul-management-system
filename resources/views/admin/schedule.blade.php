@@ -4,7 +4,7 @@
 
 @section('content')
   <x-admin.page-header
-    title="Jadwal Tugas &amp; Koordinasi Kru"
+    title="Jadwal Tugas & Koordinasi Kru"
     subtitle="Sinkronisasi jadwal loading gudang, pemasangan dekorasi, dan pembongkaran acara."
   >
     <x-slot:actions>

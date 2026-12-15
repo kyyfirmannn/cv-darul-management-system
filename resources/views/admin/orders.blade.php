@@ -8,8 +8,8 @@
   @endphp
 
   <x-admin.page-header
-    title="Manajemen Pesanan &amp; Antrian Persetujuan"
-    subtitle="Siklus hidup pesanan terintegrasi (Review &rarr; Kunci Stok &rarr; Invoice &rarr; Lunas &rarr; Pengiriman &rarr; Selesai)."
+    title="Manajemen Pesanan & Antrean Persetujuan"
+    subtitle="Tinjau pesanan → Kunci stok → Terbitkan invoice → Lunas → Pengiriman → Selesai"
   >
     <x-slot:actions>
       @if ($can['manage_orders'])

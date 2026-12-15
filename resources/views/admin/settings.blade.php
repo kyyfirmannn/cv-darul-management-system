@@ -4,7 +4,7 @@
 
 @section('content')
   <x-admin.page-header
-    title="Pengaturan Akun &amp; Hak Akses"
+    title="Pengaturan Akun & Hak Akses"
     subtitle="Manajemen akun admin serta kru, pengaturan sub-peran RBAC, dan kontrol keamanan sistem."
   >
     <x-slot:actions>
@@ -45,7 +45,7 @@
   {{-- Tabel Manajemen Akun Admin & Kru (Scope #2 PRD) --}}
   <div class="mb-4">
     <x-admin.table
-      title="Daftar Akun Admin &amp; Kru"
+      title="Daftar Akun Admin & Kru"
       subtitle="Tambah, ubah sub-peran, dan nonaktifkan akun pengguna sesuai kewenangan Super Admin."
       badge="{{ count($users) }} Akun"
     >
@@ -145,7 +145,7 @@
     </div>
 
     <div class="col-12 col-lg-5">
-      <x-admin.card title="Keamanan &amp; Preferensi Sistem" class="h-100">
+      <x-admin.card title="Keamanan & Preferensi Sistem" class="h-100">
         <div class="d-flex flex-column gap-3">
           <div class="p-3 rounded-4 border d-flex align-items-center justify-content-between" style="background-color: var(--g-surface);">
             <div>

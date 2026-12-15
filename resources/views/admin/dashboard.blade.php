@@ -6,7 +6,6 @@
   @php
     use App\Support\AdminPortalData;
 
-    $maxRevenue = max(array_column($revenueOverview, 'amount')) ?: 1;
     $chartMax = 120000000;
   @endphp
 
@@ -109,8 +108,8 @@
       <div class="col-12 col-sm-6 col-xl-3">
         <x-admin.stat-card
           label="Piutang Invoice WO"
-          :value="AdminPortalData::formatShortRupiah($unpaidTotal)"
-          badge="Unpaid"
+          :value="AdminPortalData::formatRupiah($unpaidTotal)"
+          badge="Belum lunas"
           badge-tone="red"
           icon="account_balance_wallet"
           icon-bg="#F3E8FD"
@@ -153,11 +152,11 @@
       <div class="col-12 col-lg-7">
         <x-admin.card
           title="Revenue Overview (Omzet Sewa 2026)"
-          subtitle="Perbandingan pendapatan bulanan proyek Wedding Organizer"
+          subtitle="Pendapatan bulanan proyek Wedding Organizer (dalam juta rupiah)"
           class="h-100"
         >
           <x-slot:headerAction>
-            <span class="g-badge g-badge-green">+18.4% vs bulan lalu</span>
+            <span class="g-badge g-badge-green">+18,4% vs bulan lalu</span>
           </x-slot:headerAction>
 
           @php
@@ -181,6 +180,7 @@
                     'h' => $barH,
                     'fill' => $barFill,
                     'month' => $point['month'],
+                    'amount' => $point['amount'],
                     'isLast' => $isLast,
                 ];
             }
@@ -188,21 +188,17 @@
 
           <div class="w-100 overflow-x-auto">
             <svg viewBox="0 0 560 195" class="w-100" style="min-width: 420px; height: 210px;" role="img" aria-label="Grafik Omzet Sewa Bulanan 2026">
-              <!-- Horizontal Grid Lines -->
-              <line x1="45" y1="25" x2="540" y2="25" stroke="#EDF2FA" stroke-width="1" />
-              <line x1="45" y1="68" x2="540" y2="68" stroke="#EDF2FA" stroke-width="1" />
-              <line x1="45" y1="112" x2="540" y2="112" stroke="#EDF2FA" stroke-width="1" />
-              <line x1="45" y1="155" x2="540" y2="155" stroke="#E0E3E7" stroke-width="1" />
-
-              <!-- Y-Axis Labels -->
-              <text x="5" y="29" font-size="10" fill="#747775">120jt</text>
-              <text x="5" y="72" font-size="10" fill="#747775">90jt</text>
-              <text x="5" y="116" font-size="10" fill="#747775">60jt</text>
-              <text x="5" y="159" font-size="10" fill="#747775">30jt</text>
+              @foreach ([0, 30, 60, 90, 120] as $millions)
+                @php $tickY = $baseY - ($millions * 1000000 / $chartMax) * $plotH; @endphp
+                <line x1="45" y1="{{ $tickY }}" x2="540" y2="{{ $tickY }}" stroke="{{ $millions ? '#EDF2FA' : '#E0E3E7' }}" />
+                <text x="35" y="{{ $tickY + 4 }}" text-anchor="end" font-size="10" fill="#747775">{{ $millions }}</text>
+              @endforeach
 
               <!-- Bars -->
               @foreach ($barData as $bar)
-                <rect x="{{ $bar['x'] }}" y="{{ $bar['y'] }}" width="36" height="{{ $bar['h'] }}" rx="8" fill="{{ $bar['fill'] }}" />
+                <rect x="{{ $bar['x'] }}" y="{{ $bar['y'] }}" width="36" height="{{ $bar['h'] }}" rx="8" fill="{{ $bar['fill'] }}">
+                  <title>{{ $bar['month'] }} — {{ AdminPortalData::formatRupiah($bar['amount']) }}</title>
+                </rect>
               @endforeach
 
               <!-- Trend Line -->
@@ -231,8 +227,8 @@
     <div class="row g-4">
       <div class="col-12 col-lg-7">
         <x-admin.card
-          title="Antrian Persetujuan Pesanan Masuk"
-          subtitle="Validasi ketersediaan stok &amp; kunci kuota tanggal acara"
+          title="Antrean Persetujuan Pesanan Masuk"
+          subtitle="Validasi ketersediaan stok & kunci kuota tanggal acara"
           class="h-100"
         >
           <x-slot:headerAction>
@@ -248,11 +244,11 @@
                 $searchHaystack = $ord['id'] . ' ' . $ord['wo'] . ' ' . $ord['acara'] . ' ' . $ord['lokasi'] . ' ' . $itemSummary;
               @endphp
               <div
-                class="queue-item-card d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3"
+                class="queue-item-card d-flex flex-wrap align-items-center gap-3"
                 data-queue-order="{{ $ord['id'] }}"
                 data-search="{{ $searchHaystack }}"
               >
-                <div class="min-w-0">
+                <div class="queue-item-details">
                   <div class="d-flex flex-wrap align-items-center gap-2">
                     <span class="fw-bold" style="font-size: 0.75rem; color: var(--g-blue);">#{{ $ord['id'] }}</span>
                     <span style="font-size: 0.75rem; color: var(--g-subtext);">&bull; Acara: <strong>{{ $ord['tgl_acara'] }}</strong></span>
@@ -268,7 +264,7 @@
                   </span>
                 </div>
 
-                <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0" data-queue-actions>
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto" data-queue-actions>
                   @if ($can['manage_orders'])
                     <button
                       type="button"

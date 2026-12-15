@@ -82,7 +82,7 @@
   <div class="row g-4">
     {{-- Daftar Pengemudi & Armada --}}
     <div class="col-12 col-lg-4">
-      <x-admin.card title="Daftar Pengemudi &amp; Armada ({{ count($fleet) }})">
+      <x-admin.card title="Daftar Pengemudi & Armada ({{ count($fleet) }})">
         <div class="d-flex flex-column gap-2" id="fleetList">
           @foreach ($fleet as $idx => $tr)
             <div

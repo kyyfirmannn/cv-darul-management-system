@@ -349,6 +349,16 @@ body {
   height: 100%;
 }
 
+.stat-card {
+  container-type: inline-size;
+}
+
+.stat-card-value {
+  font-size: 1.5rem;
+  font-size: clamp(1rem, 13cqi, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
 /* Pill Buttons (minimum 44px touch height on mobile) */
 .btn-g-primary {
   background-color: var(--g-blue);
@@ -536,6 +546,18 @@ body {
   border: 1px solid var(--g-outline);
   border-radius: 16px;
   padding: 16px;
+}
+
+/* Let the actions wrap together when the details need the full card width. */
+.queue-item-details {
+  flex: 1 1 20rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.queue-item-card .g-badge {
+  max-width: 100%;
+  white-space: normal;
 }
 
 /* Filter Chips */

@@ -414,7 +414,7 @@ class AdminPortalData
     {
         return [
             ['id' => 'LOG-101', 'type' => 'URGENT', 'actor' => 'Ahmad Supriadi (Kru)', 'title' => 'LAPORAN KERUSAKAN MASUK!', 'desc' => 'Kru Ahmad melaporkan 2 unit Kursi Tiffany Gold mengalami retak kaki di Sektor B-4 / Gudang B.', 'time' => '2 menit lalu', 'unread' => true],
-            ['id' => 'LOG-102', 'type' => 'SYSTEM', 'actor' => 'Ibu Darul (Keuangan)', 'title' => 'Pembayaran WO Sukses — Invoice #INV-0422', 'desc' => 'Transaksi Rp 9.000.000 dari Citra Wedding Organizer telah diverifikasi oleh sistem keuangan.', 'time' => '15 menit lalu', 'unread' => true],
+            ['id' => 'LOG-102', 'type' => 'SYSTEM', 'actor' => 'Ibu Darul (Keuangan)', 'title' => 'Pembayaran WO Sukses - Invoice #INV-0422', 'desc' => 'Transaksi ' . self::formatRupiah(9000000) . ' dari Citra Wedding Organizer telah diverifikasi oleh sistem keuangan.', 'time' => '15 menit lalu', 'unread' => true],
             ['id' => 'LOG-103', 'type' => 'URGENT', 'actor' => 'Sistem Stok LIFO', 'title' => 'STOK MENIPIS KRITIS!', 'desc' => 'Kursi Tiffany Gold Acrylic (KT-108) tersisa 12 unit bebas sewa di Gudang 2. Segera jadwalkan perbaikan.', 'time' => '1 jam lalu', 'unread' => true],
             ['id' => 'LOG-104', 'type' => 'INFO', 'actor' => 'Ahmad Supriadi (Kru)', 'title' => 'Keberangkatan Armada B 1234 CD Terverifikasi', 'desc' => 'Standard QC Checklist & metode LIFO selesai dikonfirmasi oleh Ahmad Supriadi.', 'time' => '2 jam lalu', 'unread' => false],
         ];
@@ -464,17 +464,8 @@ class AdminPortalData
 
     public static function formatRupiah(int|float $num): string
     {
-        return 'Rp ' . number_format($num, 0, ',', '.');
-    }
+        $amount = round($num);
 
-    public static function formatShortRupiah(int|float $num): string
-    {
-        if ($num >= 1000000) {
-            $formatted = number_format($num / 1000000, 1, '.', '');
-            $formatted = str_ends_with($formatted, '.0') ? substr($formatted, 0, -2) : $formatted;
-            return 'Rp ' . $formatted . 'M';
-        }
-
-        return self::formatRupiah($num);
+        return ($amount < 0 ? '-Rp' : 'Rp') . number_format(abs($amount), 0, ',', '.');
     }
 }
